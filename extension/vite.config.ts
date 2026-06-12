@@ -44,10 +44,14 @@ export default defineConfig({
         // TWO entry points, two different shapes:
         background: resolve(__dirname, 'src/background/index.ts'),     // a JS file
         sidepanel: resolve(__dirname, 'src/sidepanel/sidepanel.html'), // an HTML page
+        content: resolve(__dirname, 'src/content/index.ts'),
       },
       output: {
         // background must be a single, predictably-named file the manifest points at
-        entryFileNames: (chunk) => (chunk.name === 'background' ? 'background.js' : 'assets/[name]-[hash].js'),
+        entryFileNames: (chunk) =>
+          chunk.name === 'background' ? 'background.js'
+            : chunk.name === 'content' ? 'content.js'
+              : 'assets/[name]-[hash].js',
         chunkFileNames: 'assets/[name]-[hash].js',
         assetFileNames: 'assets/[name]-[hash][extname]',
         format: 'es',
