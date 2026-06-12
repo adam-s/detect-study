@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Detect Study",
+  "version": "0.0.1",
+  "description": "Study harness side panel.",
+  "permissions": ["sidePanel", "storage"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Detect Study"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}
