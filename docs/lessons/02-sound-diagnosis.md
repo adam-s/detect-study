@@ -1,32 +1,58 @@
-# Lesson 02 — Sound → fault (Phase 2), spelled out
+# Lesson 02 — Sound → fault likelihood + likely causes (Phase 2), spelled out
 
 > Companion to [00-MASTER-PLAN.md](../plan/00-MASTER-PLAN.md) Phase 2. Phase 1 put the
 > Civic's repair order in the side panel. Now we add the **sound**: upload a clip, run it
-> through the existing `sound-diagnostics/app/predict.py`, and show a structured fault.
+> through `sound-diagnostics/app/predict.py`, and show an **honest read** — how likely a fault
+> is (`verdict` + `fault_probability`) and the **ranked likely causes**, with the model's own
+> "suggestive, not definitive" caveat.
 >
 > ```
-> panel upload button ──▶ POST /sound/upload ──▶ predict.py (subprocess) ──▶ {verdict, top_causes}
->                                                     │  store in Postgres
->                                                     ▼
->                                       panel renders "likely fault · brakes 71%"
+> panel upload ─▶ POST /sound/upload ─▶ predict.py (subprocess) ─▶ {verdict, fault_probability, top_causes}
+>                                            │  store in Postgres
+>                                            ▼
+>                        panel renders "likely fault (0.82) · top cause: brakes 71%"
 > ```
 >
 > **HOW TO USE THIS LESSON.** Type every block, read the *why*, run each `✓ CHECKPOINT`.
 > Run from the repo root unless told otherwise.
->
-> **The architecture decision (and why):** `predict.py` is a heavy, self-contained `uv`
-> script — its own Python 3.11 + torch + transformers + a 600 MB CLAP model. We do **not**
-> want any of that in the backend's environment. So the backend calls it as a **subprocess**
-> across that clean boundary, and falls back to a **canned diagnosis** if the model isn't
-> warmed up — so the demo always shows something. (A real product would put the model behind
-> its own inference service; subprocess is the right size for this harness.)
+
+---
+
+## Why this model (the honest-output decision — and your interview story)
+
+The `sound-diagnostics` repo has several models; the one the backend wraps is **`predict.py`**,
+and the point is **how honestly it reports**, not a flashy headline number:
+
+- ❌ **Qwen2-Audio-7B** (an audio-LLM on a GPU): in eval it *collapsed to a near-constant*
+  prediction across the test clips — dropped. No GPU in this path.
+- ✅ **`predict.py`** (CPU: a CLAP audio embedder + small heads): it doesn't pretend to name
+  the exact part from audio. It reports three honest things:
+  1. **`fault_probability`** + a **`verdict`** ("likely fault" when p ≥ 0.6) — *is something
+     wrong?*
+  2. **`top_causes`** — the most likely areas, **ranked with probabilities**, each with a
+     plain-language `note` — *where to look first.*
+  3. **`engine_knock_probability`** — a dedicated safety flag (knock ≈ "stop driving").
+
+  And it labels its own limits: *"fine cause from sound alone is uncertain; treat as
+  suggestive."*
+
+> **The pitch:** *"The audio-LLM collapsed, so I dropped it. The model I kept is honest about
+> its limits — it gives a fault likelihood and ranked likely causes, but flags that naming the
+> exact part from sound alone is uncertain. The specific part gets narrowed later by **fusing**
+> that read with the inspection's red findings and the mechanic's answers."* That fusion is
+> exactly what the agent does in Lesson 03 — this lesson produces the honest audio half of it.
+
+> **The architecture decision (and why):** `predict.py` is a heavy, self-contained `uv` script
+> (its own Python + torch + a CLAP embedder). We do **not** want that in the backend's env. So
+> the backend calls it as a **subprocess**, with a **canned fallback** if the model isn't
+> warmed up — so the demo always shows something. It runs on **CPU** in a few seconds; no GPU.
 
 ---
 
 ## Substep 1 — The diagnosis model + the `diagnose()` wrapper
 
-**Why:** we need somewhere to store the result, and a function that turns a `.wav` path
-into the structured fault — live when possible, canned when not.
+**Why:** somewhere to store the result, and a function that turns a `.wav` into the structured
+read — live when possible, canned when not.
 
 Add the upload dep (from `backend/`):
 ```sh
@@ -35,7 +61,7 @@ cd backend && uv add python-multipart && cd ..
 > FastAPI needs `python-multipart` to parse file uploads / form fields. Without it,
 > `UploadFile`/`Form` make the app fail to start.
 
-**Add to `backend/app/models.py`** — one new table (`JSON` column holds the cause list):
+**Add to `backend/app/models.py`** — one new table (`JSON` holds the ranked causes):
 ```python
 from sqlalchemy import JSON, ForeignKey, String  # add JSON to the existing import
 # ...existing models...
@@ -47,13 +73,10 @@ class Diagnosis(Base):
     repair_order_id: Mapped[int] = mapped_column(ForeignKey("repair_order.id"))
     filename: Mapped[str]
     fault_probability: Mapped[float]
-    verdict: Mapped[str]
+    verdict: Mapped[str]                  # 'likely fault' when p >= 0.6, else a softer verdict
     engine_knock_probability: Mapped[float]
-    top_causes: Mapped[list[dict]] = mapped_column(JSON)  # [{part, p, note}, ...]
+    top_causes: Mapped[list[dict]] = mapped_column(JSON)  # [{"part","p","note"}, ...]
 ```
-> `JSON` stores the cause list as a JSON column (Postgres maps it to `jsonb`). For a typed
-> Postgres-native column you could use `from sqlalchemy.dialects.postgresql import JSONB`;
-> plain `JSON` keeps the lesson portable.
 
 **`backend/app/diagnose.py`** — the live-with-fallback wrapper:
 ```python
@@ -65,13 +88,14 @@ from pathlib import Path
 SOUND_DIR = Path(__file__).resolve().parents[2] / "sound-diagnostics"
 PREDICT = SOUND_DIR / "app" / "predict.py"
 
-# Shown when live inference isn't available — keeps the Civic's brake story working.
+# Shown when live inference isn't available. The Civic's brake grind makes 'brakes' the
+# top cause, so a confident fault keeps the scripted demo on-message.
 CANNED = {
     "fault_probability": 0.82,
     "verdict": "likely fault",
     "engine_knock_probability": 0.05,
     "top_causes": [
-        {"part": "brakes", "p": 0.71, "note": "worn brake pads/rotors — inspect brakes"},
+        {"part": "brakes", "p": 0.71, "note": "worn brake pads/rotors - inspect brakes"},
         {"part": "belt", "p": 0.12, "note": "serpentine/accessory belt or tensioner"},
         {"part": "accessories", "p": 0.06, "note": "alternator / starter / battery / A-C"},
     ],
@@ -95,19 +119,19 @@ async def diagnose(wav: Path) -> dict:
     return {"file": wav.name, **CANNED}
 ```
 
-Read the `predict.py` output shape (its `--json` mode) so you know the contract you're
-parsing — `fault_probability`, `verdict`, `engine_knock_probability`, and
-`top_causes: [{part, p, note}]`. That dict is the boundary between the two worlds.
+Read `predict.py`'s `--json` output so you know the contract you're parsing — `fault_probability`
+(0–1), `verdict`, `engine_knock_probability`, and `top_causes` (a ranked list of
+`{part, p, note}`). That dict is the boundary between the two worlds.
 
-**✓ CHECKPOINT:** `cd backend && uv run python -c "from app.diagnose import diagnose, CANNED; print('ok', CANNED['verdict'])" && cd ..` prints `ok likely fault`.
+**✓ CHECKPOINT:** `cd backend && uv run python -c "from app.diagnose import diagnose, CANNED; print('ok', CANNED['verdict'], CANNED['top_causes'][0]['part'])" && cd ..` prints `ok likely fault brakes`.
 
 ---
 
 ## Substep 2 — The `POST /sound/upload` endpoint
 
-**Why:** accept the file, save it, diagnose it, store the row, return the structured fault.
+**Why:** accept the file, save it, diagnose it, store the row, return the structured read.
 
-**Add to `backend/app/schemas.py`** — the response shape:
+**Add to `backend/app/schemas.py`** — the response shape (mirrors `predict.py`'s JSON):
 ```python
 class CauseOut(BaseModel):
     part: str
@@ -122,6 +146,9 @@ class DiagnosisOut(BaseModel):
     engine_knock_probability: float
     top_causes: list[CauseOut]
 ```
+> `top_causes` is a *list of nested objects*, so it needs its own `CauseOut` model — Pydantic
+> validates each element, not just "it's a list." This is also why the `Diagnosis` column is a
+> `JSON` type: a ranked list of dicts has no fixed columns to spread into.
 
 **Add to `backend/app/main.py`** — new imports + the route:
 ```python
@@ -180,50 +207,51 @@ backend/app/uploads/
 echo "not really audio" > /tmp/clip.wav
 curl -s -F "repair_order_id=1" -F "file=@/tmp/clip.wav" localhost:8000/sound/upload | python3 -m json.tool
 ```
-returns a `DiagnosisOut` — `"verdict": "likely fault"`, `top_causes[0].part == "brakes"`.
-(That's the **fallback** firing, because a text file isn't a real clip — which proves the
-fallback works.)
+returns a `DiagnosisOut` — `"verdict": "likely fault"`, top cause `"brakes"`. (That's the
+**fallback** firing, because a text file isn't a real clip — which proves the fallback works.)
 
 ---
 
 ## Substep 3 — (Optional) warm up real inference
 
-**Why:** the canned path always works, but the *real* model is right there. Do this once if
-you want genuine inference in the demo. **First run is slow** — `uv` installs torch +
-transformers and downloads the ~600 MB CLAP model; after that it's a few seconds per clip.
+**Why:** the canned path always works, but the *real* model is right there and runs on CPU.
+First run downloads the CLAP embedder (~600 MB) and is slow; after that it's a few seconds.
 
 ```sh
 cd sound-diagnostics
 uv run app/predict.py "$(ls data/training/smoke/*.wav | head -1)" --json
 cd ..
 ```
-> Note the `*.wav` glob — that `smoke/` folder also holds a `manifest.jsonl`, and pointing
-> `predict.py` at a non-audio file gives `LibsndfileError: Format not recognised`.
+> Note the `*.wav` glob — that `smoke/` folder also holds a `manifest.jsonl`, and pointing the
+> model at a non-audio file gives `LibsndfileError: Format not recognised`.
 
-**✓ CHECKPOINT:** it prints real JSON (`fault_probability`, `top_causes`, …). Once this
-works from the CLI, your `/sound/upload` endpoint will return **live** results for real
-`.wav` files (and still fall back for junk input).
-
-> For the Civic's brake-grind story specifically, upload a clip you trust to be a brake
-> grind. On an arbitrary smoke clip the model returns whatever it hears — the canned
-> fallback is what guarantees the on-message "brakes" result for the scripted demo.
+**✓ CHECKPOINT:** it prints real JSON like
+```json
+{"file": "...", "fault_probability": 0.788, "verdict": "likely fault",
+ "engine_knock_probability": 0.187,
+ "top_causes": [{"part": "power_steering", "p": 0.505, "note": "..."}, ...]}
+```
+Once this works from the CLI, `/sound/upload` returns **live** results for real `.wav` files
+(and still falls back for junk). The cause ranking shifts per clip — that's the model honestly
+reading the audio, not a fixed script.
 
 ---
 
 ## Substep 4 — The panel's upload button
 
-**Why:** close the loop in the UI. The side panel gets a file input; on pick, it POSTs the
-clip to the backend and renders the returned fault.
+**Why:** close the loop in the UI. The side panel gets a file input; on pick it POSTs the clip
+and renders the **verdict + fault probability + ranked likely causes**.
 
 **Update `extension/manifest.json`** — let the panel reach the backend (add `:8000`):
 ```json
   "host_permissions": ["http://localhost:5173/*", "http://localhost:8000/*"],
 ```
-> An extension page can only fetch a cross-origin URL it has **host permission** for. We
-> added `5173` in Lesson 01 for the content script; `8000` lets the panel call the API.
+> An extension page can only fetch a cross-origin URL it has **host permission** for. We added
+> `5173` in Lesson 01 for the content script; `8000` lets the panel call the API. (Double-check
+> this line — a `/8` typo instead of `/*` silently blocks the upload.)
 
-**Update `extension/src/sidepanel/App.tsx`** — add the diagnosis state, the upload handler,
-and the render. New pieces (keep your existing RO rendering):
+**Update `extension/src/sidepanel/App.tsx`** — add the diagnosis state, the upload handler, and
+the render (keep your existing RO rendering):
 ```tsx
 import { useEffect, useState } from 'react';
 import type { ScrapedRO } from '../shared/types';
@@ -322,37 +350,40 @@ pnpm --filter extension build   # then hit reload ↻ in chrome://extensions
 ```
 
 **✓ CHECKPOINT (the slice):** on the fake shop page, open the panel → it shows the Civic →
-pick a `.wav` (any file works thanks to the fallback) → **"likely fault · brakes 71%"**
-appears under "Sound diagnosis."
+pick a `.wav` (any file works thanks to the fallback) → **"likely fault (fault p=0.82)"** with a
+ranked causes list (**71% brakes**, …) appears under "Sound diagnosis."
 
 ---
 
 ## Phase 2 is done when…
 
-The panel uploads a clip and renders a structured fault, and a `diagnosis` row lands in
-Postgres:
+The panel uploads a clip and renders the read, and a `diagnosis` row lands in Postgres:
 ```sh
 docker compose exec -T db psql -U detect -d detect -c "select filename, verdict, fault_probability from diagnosis;"
 ```
 
-You added: a FastAPI **file upload**, a **subprocess** bridge to a separate Python world
-with a graceful **fallback**, a **JSON** column, and a React **FormData** upload with
-loading/result states.
+You added: a FastAPI **file upload**, a **subprocess** bridge to a separate Python world with a
+graceful **fallback**, a **JSON** column for the ranked causes, and a React **FormData** upload
+that renders the model's honest read (verdict + probability + ranked causes).
 
 ## Rust spots to watch
 
 - 🐍 forget `python-multipart` → the app won't start (`Form`/`UploadFile` need it).
-- 🐍 the subprocess inherits the server's `PATH`; if `uv` isn't found you'll silently get
-  the **fallback** (that's the `FileNotFoundError` branch) — check the CLI works first.
-- 🐍 `predict.py` prints JSON on **stdout**; HF/torch noise goes to **stderr** — we only
-  parse stdout, and bad output → fallback.
-- 🧩 panel → backend fetch needs `http://localhost:8000/*` in `host_permissions`, else the
-  POST is blocked.
-- ⚛️ `setBusy(true)` before the `await`, `setBusy(false)` after — otherwise the spinner
-  never shows or never clears.
+- 🐍 the subprocess inherits the server's `PATH`; if `uv` isn't found you'll silently get the
+  **fallback** (the `FileNotFoundError` branch) — run the CLI checkpoint first.
+- 🐍 `predict.py` prints JSON on **stdout**; torch/CLAP noise goes to **stderr** — we only parse
+  stdout, and bad output → fallback.
+- 🐍 `top_causes` is a list of dicts → store it in a `JSON` column and validate it with a nested
+  `CauseOut` model; a flat column can't hold it.
+- 🧩 panel → backend fetch needs `http://localhost:8000/*` in `host_permissions` (mind the
+  `/*`), else the POST is blocked.
+- ⚛️ `setBusy(true)` before the `await`, `setBusy(false)` after — otherwise the spinner never
+  shows or never clears.
 
 ---
 
-*Next: Lesson 03 — the agent. A Pydantic AI agent, grounded by this diagnosis + the red
-inspection items, streams its first multiple-choice question into the panel over SSE. Tell
-me when the upload renders a fault and I'll write it.*
+*Next: Lesson 03 — the agent. A Pydantic AI agent, grounded by this **verdict + fault
+probability + top cause** plus the red inspection items, streams its first multiple-choice
+question into the panel over SSE. (Lesson 03's grounding reads `verdict`/`fault_probability`/
+`top_causes` from the diagnosis you just built.) Tell me when the upload renders a read and I'll
+keep going.*
