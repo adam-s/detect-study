@@ -1,17 +1,22 @@
+import asyncio
+import json
 from collections.abc import AsyncGenerator
 import shutil
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, File, Form, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from .db import SessionLocal
 from .models import Inspection, RepairOrder, Diagnosis
-from .schemas import RepairOrderOut, DiagnosisOut
+from .schemas import RepairOrderOut, DiagnosisOut, TurnRequest
 from .diagnose import diagnose
+from .agent import agent
+from .grounding import build_deps
 
 UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
@@ -70,3 +75,21 @@ async def upload_sound(
   )
   await session.commit()
   return result
+
+@app.post("/chat/turn")
+async def chat_turn(req: TurnRequest, session: AsyncSession = Depends(get_session)):
+  deps = await build_deps(session, req.repair_order_id)
+
+  async def event_stream():
+    result = await agent.run("Ask the single best next diagnostic question.", deps=deps)
+    q = result.output
+    # 1) stream the text word-by-word so the panel "types" it
+    for word in q.text.split():
+      yield f"data: {json.dumps({'type': 'token', 'text': word + ' '})}\n\n"
+      await asyncio.sleep(0.04)
+    # 2) then the choices, then a done marker
+    yield f"data: {json.dumps({'type': 'choices', 'choices': [c.model_dump() for c in q.choices]})}\n\n"
+    yield 'data: {"type": "done"}\n\n'
+
+  return StreamingResponse(event_stream(), media_type="text/event-stream")
+

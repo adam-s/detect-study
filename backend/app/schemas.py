@@ -41,3 +41,6 @@ class DiagnosisOut(BaseModel):
   verdict: str
   engine_knock_probability: float
   top_causes: list[CauseOut]
+
+class TurnRequest(BaseModel):
+  repair_order_id: int
