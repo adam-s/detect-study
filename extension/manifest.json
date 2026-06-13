@@ -5,7 +5,8 @@
   "description": "Study harness side panel.",
   "permissions": [
     "sidePanel",
-    "storage"
+    "storage",
+    "tabs"
   ],
   "background": {
     "service_worker": "background.js",
@@ -28,5 +29,5 @@
       "run_at": "document_idle"
     }
   ],
-  "host_permissions": ["http://localhost:5173/*", "http://localhost:8000/8"]
+  "host_permissions": ["http://localhost:5173/*", "http://localhost:8000/*"]
 }

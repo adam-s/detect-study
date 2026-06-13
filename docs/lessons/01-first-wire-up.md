@@ -17,12 +17,14 @@
 > the *why*, run the `✓ CHECKPOINT`, then move on. Run from the repo root unless told
 > otherwise: `cd /Users/adamsohn/Projects/detect-study`.
 >
-> **Two deliberate simplifications for the slice** (we upgrade them later, on purpose):
-> 1. We create tables with `Base.metadata.create_all`, **not Alembic** — migrations come
->    in Phase 4 once the schema stops moving. Hand-rolling migrations over a schema you're
->    still designing is wasted work.
-> 2. We collapse `inspection_group` into a `group` *string field* on the item. The separate
->    table from the data contract arrives when we widen in Phase 4.
+> **Two deliberate simplifications for the slice:**
+> 1. We create tables with `Base.metadata.create_all`, **not Alembic** — migrations arrive in
+>    Phase 4 once the schema stops moving (Lesson 04, Substep 1b). Hand-rolling migrations over a
+>    schema you're still designing is wasted work. *(This one we do upgrade.)*
+> 2. We collapse `inspection_group` into a `group` *string field* on the item — and **keep** it
+>    that way. The data contract models it as its own table, but a separate `inspection_group`
+>    buys the demo nothing, so Phase 4 widens the *maintenance* side instead and leaves this
+>    collapse in place. Naming the cut is the point, not un-doing it.
 
 ---
 
@@ -80,8 +82,8 @@ class Vehicle(Base):
     make: Mapped[str]
     model: Mapped[str]
     mileage: Mapped[int]
-    # one vehicle has many repair orders:
-    repair_orders: Mapped[list["RepairOrder"]] = relationship(back_populates="vehicle")
+    # one vehicle has many repair orders (the attribute is named singular in this codebase):
+    repair_order: Mapped[list["RepairOrder"]] = relationship(back_populates="vehicle")
 
 
 class RepairOrder(Base):
@@ -91,7 +93,7 @@ class RepairOrder(Base):
     vehicle_id: Mapped[int] = mapped_column(ForeignKey("vehicle.id"))
     customer_concern: Mapped[str]
     odometer: Mapped[int]
-    vehicle: Mapped["Vehicle"] = relationship(back_populates="repair_orders")
+    vehicle: Mapped["Vehicle"] = relationship(back_populates="repair_order")
     # one RO has exactly one inspection (uselist=False makes it 1-to-1):
     inspection: Mapped["Inspection"] = relationship(back_populates="repair_order", uselist=False)
 

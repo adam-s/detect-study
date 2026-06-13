@@ -25,6 +25,9 @@ export default defineConfig({
         // 2. icons are optional in Phase 0 — copy only if the folder exists
         const icons = resolve(__dirname, 'icons');
         if (existsSync(icons)) cpSync(icons, resolve(__dirname, 'dist/icons'), { recursive: true });
+        // 2b. bundled sound clips → dist/clips so the side panel can chrome.runtime.getURL() them
+        const clips = resolve(__dirname, 'clips');
+        if (existsSync(clips)) cpSync(clips, resolve(__dirname, 'dist/clips'), { recursive: true });
         // 3. Vite emits the panel at dist/src/sidepanel/sidepanel.html; flatten it
         //    to dist/sidepanel.html so the manifest's default_path resolves.
         const nested = resolve(__dirname, 'dist/src/sidepanel/sidepanel.html');

@@ -13,10 +13,11 @@ from sqlalchemy.orm import selectinload
 
 from .db import SessionLocal
 from .models import Inspection, RepairOrder, Diagnosis
-from .schemas import RepairOrderOut, DiagnosisOut, TurnRequest
+from .schemas import RepairOrderOut, DiagnosisOut, TurnRequest, DueItemOut, RecommendationOut, RepairOrderSummary
 from .diagnose import diagnose
 from .agent import agent
 from .grounding import build_deps
+from .maintenance import load_state, load_recommendations
 
 UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
@@ -92,4 +93,17 @@ async def chat_turn(req: TurnRequest, session: AsyncSession = Depends(get_sessio
     yield 'data: {"type": "done"}\n\n'
 
   return StreamingResponse(event_stream(), media_type="text/event-stream")
+
+@app.get("/vehicles/{vehicle_id}/maintenance-state", response_model=list[DueItemOut])
+async def maintenance_state(vehicle_id: int, session: AsyncSession = Depends(get_session)):
+  return await load_state(session, vehicle_id)
+
+@app.get("/vehicles/{vehicle_id}/recommendations", response_model=list[RecommendationOut])
+async def recommendations(vehicle_id: int, session: AsyncSession = Depends(get_session)):
+  return await load_recommendations(session, vehicle_id)
+
+@app.get("/repair-orders", response_model=list[RepairOrderSummary])
+async def list_repair_orders(session: AsyncSession = Depends(get_session)):
+  stmt = select(RepairOrder).options(selectinload(RepairOrder.vehicle)).order_by(RepairOrder.id)
+  return (await session.execute(stmt)).scalars().all()
 

@@ -13,6 +13,7 @@ class ItemOut(_Orm):
   note: str
 
 class VehicleOut(_Orm):
+  id: int
   vin: str
   year: int
   make: str
@@ -44,3 +45,20 @@ class DiagnosisOut(BaseModel):
 
 class TurnRequest(BaseModel):
   repair_order_id: int
+
+class DueItemOut(_Orm):
+  job_category: str
+  status: str
+  last_mileage: int | None
+  due_at_mileage: int | None
+  miles_over: int
+
+class RecommendationOut(_Orm):
+  job: str
+  reason: str
+  severity: Literal["green", "yellow", "red"]
+
+class RepairOrderSummary(_Orm):
+  id: int
+  ro_number: str
+  vehicle: VehicleOut

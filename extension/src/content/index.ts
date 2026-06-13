@@ -14,6 +14,7 @@ function scrape(): ScrapedRO | null {
   }))
 
   return {
+    id: Number(text('[data-field="ro-id"]')),
     roNumber: text('[data-field="ro-number"]'),
     concern: text('#concern').replace(/["""]/g, ''),
     vehicle: {

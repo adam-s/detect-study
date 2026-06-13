@@ -1,4 +1,5 @@
-from sqlalchemy import JSON, ForeignKey, String
+from datetime import date
+from sqlalchemy import Date, ForeignKey, JSON, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 class Base(DeclarativeBase):
@@ -13,6 +14,7 @@ class Vehicle(Base):
   model: Mapped[str]
   mileage: Mapped[int]
   repair_order: Mapped[list["RepairOrder"]] = relationship(back_populates="vehicle")
+  maintenance: Mapped[list["MaintenanceRecord"]] = relationship(back_populates="vehicle")
 
 class RepairOrder(Base):
   __tablename__ = "repair_order"
@@ -50,3 +52,29 @@ class Diagnosis(Base):
   verdict: Mapped[str]
   engine_knock_probability: Mapped[float]
   top_causes: Mapped[list[dict]] = mapped_column(JSON)
+
+class JobCategory(Base):
+  __tablename__ = "job_category"
+  id: Mapped[int] = mapped_column(primary_key=True)
+  name: Mapped[str]
+  intervals: Mapped[list["MaintenanceInterval"]] = relationship(back_populates="job_category")
+  records: Mapped[list["MaintenanceRecord"]] = relationship(back_populates="job_category")
+
+class MaintenanceInterval(Base):
+  __tablename__ = "maintenance_interval"
+  id: Mapped[int] = mapped_column(primary_key=True)
+  job_category_id: Mapped[int] = mapped_column(ForeignKey('job_category.id'))
+  mileage_interval: Mapped[int]
+  months_interval: Mapped[int | None] = mapped_column(default=None)
+  job_category: Mapped["JobCategory"] = relationship(back_populates="intervals")
+
+class MaintenanceRecord(Base):
+  __tablename__ = "maintenance_record"
+  id: Mapped[int] = mapped_column(primary_key=True)
+  vehicle_id: Mapped[int] = mapped_column(ForeignKey("vehicle.id"))
+  job_category_id: Mapped[int] = mapped_column(ForeignKey("job_category.id"))
+  mileage: Mapped[int]
+  performed_at: Mapped[date] = mapped_column(Date)
+  description: Mapped[str] = mapped_column(default="")
+  vehicle: Mapped["Vehicle"] = relationship(back_populates="maintenance")
+  job_category: Mapped["JobCategory"] = relationship(back_populates="records")
