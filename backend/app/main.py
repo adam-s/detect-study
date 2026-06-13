@@ -1,14 +1,20 @@
 from collections.abc import AsyncGenerator
+import shutil
+from pathlib import Path
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, File, Form, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from .db import SessionLocal
-from .models import Inspection, RepairOrder
-from .schemas import RepairOrderOut
+from .models import Inspection, RepairOrder, Diagnosis
+from .schemas import RepairOrderOut, DiagnosisOut
+from .diagnose import diagnose
+
+UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"
+UPLOAD_DIR.mkdir(exist_ok=True)
 
 app = FastAPI(title="detect-study-backend")
 
@@ -41,3 +47,26 @@ async def get_repair_order(ro_id: int, session: AsyncSession = Depends(get_sessi
   if ro is None:
     raise HTTPException(status_code=404, detail="repair order not found")
   return ro
+
+@app.post("/sound/upload", response_model=DiagnosisOut)
+async def upload_sound(
+  repair_order_id: int = Form(...),
+  file: UploadFile = File(...),
+  session: AsyncSession = Depends(get_session),
+):
+  dest = UPLOAD_DIR / Path(file.filename or "clip.wav").name
+  with dest.open("wb") as f:
+    shutil.copyfileobj(file.file, f)
+  result = await diagnose(dest)
+  session.add(
+    Diagnosis(
+      repair_order_id=repair_order_id,
+      filename=dest.name,
+      fault_probability=result["fault_probability"],
+      verdict=result["verdict"],
+      engine_knock_probability=result["engine_knock_probability"],
+      top_causes=result["top_causes"],
+    )
+  )
+  await session.commit()
+  return result

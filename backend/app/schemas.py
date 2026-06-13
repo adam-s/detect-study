@@ -29,3 +29,15 @@ class RepairOrderOut(_Orm):
   odometer: int
   vehicle: VehicleOut
   inspection: InspectionOut
+
+class CauseOut(BaseModel):
+  part: str
+  p: float
+  note: str
+
+class DiagnosisOut(BaseModel):
+  file: str
+  fault_probability: float
+  verdict: str
+  engine_knock_probability: float
+  top_causes: list[CauseOut]

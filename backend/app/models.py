@@ -1,4 +1,4 @@
-from sqlalchemy import ForeignKey, String
+from sqlalchemy import JSON, ForeignKey, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 class Base(DeclarativeBase):
@@ -40,3 +40,13 @@ class InspectionItem(Base):
   severity: Mapped[str]
   note: Mapped[str] = mapped_column(default="")
   inspection: Mapped["Inspection"] = relationship(back_populates="items")
+
+class Diagnosis(Base):
+  __tablename__ = "diagnosis"
+  id: Mapped[int] = mapped_column(primary_key=True)
+  repair_order_id: Mapped[int] = mapped_column(ForeignKey("repair_order.id"))
+  filename: Mapped[str]
+  fault_probability: Mapped[float]
+  verdict: Mapped[str]
+  engine_knock_probability: Mapped[float]
+  top_causes: Mapped[list[dict]] = mapped_column(JSON)
