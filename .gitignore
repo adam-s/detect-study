@@ -8,3 +8,5 @@ __pycache__/
 backend/.env
 backend/app/uploads/
 .pytest_cache/
+# extension UI snapshots (screenshots) — never commit
+**/.snapshots/

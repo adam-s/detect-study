@@ -7,17 +7,19 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, HTTPException, File, Form, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from .db import SessionLocal
-from .models import Inspection, RepairOrder, Diagnosis
-from .schemas import RepairOrderOut, DiagnosisOut, TurnRequest, DueItemOut, RecommendationOut, RepairOrderSummary
+from .models import Inspection, RepairOrder, Diagnosis, ChatSession
+from .schemas import (RepairOrderOut, DiagnosisOut, TurnRequest, SessionRequest,
+                      DueItemOut, RecommendationOut, RepairOrderSummary)
 from .diagnose import diagnose
-from .agent import agent
-from .grounding import build_deps
+from .agent import Question
 from .maintenance import load_state, load_recommendations
+from .workflow import next_turn
 
 UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
@@ -29,6 +31,13 @@ app.add_middleware(
   allow_origins=["http://localhost:5173"],
   allow_methods=["*"],
   allow_headers=["*"],
+)
+
+# serve NAPA part photos for the recommendation card: GET /parts/<file>.jpg
+app.mount(
+  "/parts",
+  StaticFiles(directory=Path(__file__).resolve().parent / "data" / "napa" / "parts_images"),
+  name="parts",
 )
 
 async def get_session() -> AsyncGenerator[AsyncSession, None]:
@@ -77,22 +86,37 @@ async def upload_sound(
   await session.commit()
   return result
 
-@app.post("/chat/turn")
-async def chat_turn(req: TurnRequest, session: AsyncSession = Depends(get_session)):
-  deps = await build_deps(session, req.repair_order_id)
+@app.post("/chat/sessions")
+async def create_session(req: SessionRequest, session: AsyncSession = Depends(get_session)):
+  cs = ChatSession(repair_order_id=req.repair_order_id, state={})
+  session.add(cs); await session.commit()
+  return {"session_id": cs.id}
+
+@app.post("/chat/{session_id}/turn")
+async def chat_turn(session_id: int, req: TurnRequest, session: AsyncSession = Depends(get_session)):
+  turn = await next_turn(session, session_id, req.answer)
 
   async def event_stream():
-    result = await agent.run("Ask the single best next diagnostic question.", deps=deps)
-    q = result.output
-    # 1) stream the text word-by-word so the panel "types" it
-    for word in q.text.split():
+    text = turn.text if isinstance(turn, Question) else turn.summary
+    for word in text.split():
       yield f"data: {json.dumps({'type': 'token', 'text': word + ' '})}\n\n"
-      await asyncio.sleep(0.04)
-    # 2) then the choices, then a done marker
-    yield f"data: {json.dumps({'type': 'choices', 'choices': [c.model_dump() for c in q.choices]})}\n\n"
+      await asyncio.sleep(0.03)
+    if isinstance(turn, Question):
+      yield f"data: {json.dumps({'type': 'choices', 'choices': [c.model_dump() for c in turn.choices]})}\n\n"
+    else:
+      yield f"data: {json.dumps({'type': 'recommendation', **turn.model_dump()})}\n\n"
     yield 'data: {"type": "done"}\n\n'
-
   return StreamingResponse(event_stream(), media_type="text/event-stream")
+
+@app.post("/chat/{session_id}/cancel")
+async def cancel_chat(session_id: int, session: AsyncSession = Depends(get_session)):
+  """Reset a chat session (on car switch). The in-flight agent stream is stopped by the
+  client aborting its request; this clears the session's workflow state server-side."""
+  cs = await session.get(ChatSession, session_id)
+  if cs is not None:
+    cs.state = {}
+    await session.commit()
+  return {"ok": True}
 
 @app.get("/vehicles/{vehicle_id}/maintenance-state", response_model=list[DueItemOut])
 async def maintenance_state(vehicle_id: int, session: AsyncSession = Depends(get_session)):

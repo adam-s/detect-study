@@ -6,6 +6,7 @@
 
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwind from '@tailwindcss/vite';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cpSync, existsSync, renameSync, rmSync } from 'node:fs';
@@ -15,6 +16,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   plugins: [
     react(),
+    tailwind(),
     {
       name: 'extension-bundle',
       // closeBundle runs AFTER Vite finishes writing dist/. We use it to lay the

@@ -78,3 +78,9 @@ class MaintenanceRecord(Base):
   description: Mapped[str] = mapped_column(default="")
   vehicle: Mapped["Vehicle"] = relationship(back_populates="maintenance")
   job_category: Mapped["JobCategory"] = relationship(back_populates="records")
+
+class ChatSession(Base):
+  __tablename__ = "chat_session"
+  id: Mapped[int] = mapped_column(primary_key=True)
+  repair_order_id: Mapped[int] = mapped_column(ForeignKey("repair_order.id"))
+  state: Mapped[dict] = mapped_column(JSON, default=dict)

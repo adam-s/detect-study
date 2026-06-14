@@ -62,3 +62,9 @@ class RepairOrderSummary(_Orm):
   id: int
   ro_number: str
   vehicle: VehicleOut
+
+class SessionRequest(BaseModel):
+  repair_order_id: int
+
+class TurnRequest(BaseModel):
+  answer: str | None = None   

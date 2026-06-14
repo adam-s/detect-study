@@ -1,0 +1,8 @@
+@import "tailwindcss";
+/* tell Tailwind where our class names live — auto-detection misses them in this
+   multi-entry extension build, so scan the panel + shared source explicitly. */
+@source "../**/*.{ts,tsx}";
+
+/* thin side panel: ~360px total. keep base plain; widgets bring the polish. */
+html, body, #root { height: 100%; }
+body { margin: 0; }

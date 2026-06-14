@@ -1,0 +1,1405 @@
+[
+ {
+  "ro": "RO-1001",
+  "vehicle": {
+   "year": 2016,
+   "make": "Honda",
+   "model": "Civic",
+   "base_vehicle": 74149
+  },
+  "complaint_services": [
+   "Brake Pad and Rotor Replacement",
+   "Brake Pad Replacement",
+   "Brake Rotors Replacement"
+  ],
+  "jobs": [
+   {
+    "year": 2016,
+    "make": "Honda",
+    "model": "Civic",
+    "base_vehicle": 74149,
+    "operation_id": 4453439,
+    "operation": "Brake Pad and Rotor Replacement",
+    "category": "Brakes",
+    "zip": "90001",
+    "headline": {
+     "total": {
+      "low": 571.93,
+      "high": 1488.83,
+      "independent": {
+       "low": 571.93,
+       "high": 686.32
+      },
+      "dealer": {
+       "low": 1191.06,
+       "high": 1488.83
+      }
+     },
+     "labor": {
+      "low": 221.73,
+      "high": 650.0
+     },
+     "parts": {
+      "low": 350.2,
+      "high": 838.83,
+      "names": []
+     }
+    },
+    "variants": [
+     {
+      "position": "Front and Rear, All",
+      "labor_low": 443.46,
+      "labor_high": 650.0,
+      "total_low": 1203.25,
+      "total_high": 1488.83,
+      "parts": [
+       {
+        "part": "Disc Brake Anti-Rattle Clip",
+        "position": "Front Upper",
+        "quantity": 2,
+        "price_low": 32.2,
+        "price_high": 32.2
+       },
+       {
+        "part": "Disc Brake Anti-Rattle Clip",
+        "position": "Front Lower",
+        "quantity": 2,
+        "price_low": 27.06,
+        "price_high": 27.06
+       },
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Front",
+        "quantity": 1,
+        "price_low": 93.13,
+        "price_high": 93.13
+       },
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Rear",
+        "quantity": 1,
+        "price_low": 93.0,
+        "price_high": 93.0
+       },
+       {
+        "part": "Disc Brake Rotor",
+        "position": "Front",
+        "quantity": 2,
+        "price_low": 257.2,
+        "price_high": 296.72
+       },
+       {
+        "part": "Disc Brake Rotor",
+        "position": "Rear",
+        "quantity": 2,
+        "price_low": 257.2,
+        "price_high": 296.72
+       }
+      ],
+      "footnotes": []
+     },
+     {
+      "position": "Front, Both Sides",
+      "labor_low": 221.73,
+      "labor_high": 325.0,
+      "total_low": 631.32,
+      "total_high": 774.11,
+      "parts": [
+       {
+        "part": "Disc Brake Anti-Rattle Clip",
+        "position": "Front Upper",
+        "quantity": 2,
+        "price_low": 32.2,
+        "price_high": 32.2
+       },
+       {
+        "part": "Disc Brake Anti-Rattle Clip",
+        "position": "Front Lower",
+        "quantity": 2,
+        "price_low": 27.06,
+        "price_high": 27.06
+       },
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Front",
+        "quantity": 1,
+        "price_low": 93.13,
+        "price_high": 93.13
+       },
+       {
+        "part": "Disc Brake Rotor",
+        "position": "Front",
+        "quantity": 2,
+        "price_low": 257.2,
+        "price_high": 296.72
+       }
+      ],
+      "footnotes": [
+       "Includes: The removal of component and all necessary components for access, and cleaning component. Does not include: Brake Hydraulic System Bleed. System diagnosis and testing, or a vehicle road test."
+      ]
+     },
+     {
+      "position": "Rear, Both Sides",
+      "labor_low": 221.73,
+      "labor_high": 325.0,
+      "total_low": 571.93,
+      "total_high": 714.72,
+      "parts": [
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Rear",
+        "quantity": 1,
+        "price_low": 93.0,
+        "price_high": 93.0
+       },
+       {
+        "part": "Disc Brake Rotor",
+        "position": "Rear",
+        "quantity": 2,
+        "price_low": 257.2,
+        "price_high": 296.72
+       }
+      ],
+      "footnotes": [
+       "Includes: The removal of component and all necessary components for access, and cleaning component. Does not include: Brake Hydraulic System Bleed. System diagnosis and testing, or a vehicle road test."
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "year": 2016,
+    "make": "Honda",
+    "model": "Civic",
+    "base_vehicle": 74149,
+    "operation_id": 30,
+    "operation": "Brake Pad Replacement",
+    "category": "Brakes",
+    "zip": "90001",
+    "headline": {
+     "total": {
+      "low": 246.5,
+      "high": 695.39,
+      "independent": {
+       "low": 246.5,
+       "high": 295.8
+      },
+      "dealer": {
+       "low": 556.31,
+       "high": 695.39
+      }
+     },
+     "labor": {
+      "low": 153.5,
+      "high": 450.0
+     },
+     "parts": {
+      "low": 93.0,
+      "high": 245.39,
+      "names": []
+     }
+    },
+    "variants": [
+     {
+      "position": "Front and Rear, All",
+      "labor_low": 307.01,
+      "labor_high": 450.0,
+      "total_low": 552.4,
+      "total_high": 695.39,
+      "parts": [
+       {
+        "part": "Disc Brake Anti-Rattle Clip",
+        "position": "Front Upper",
+        "quantity": 2,
+        "price_low": 32.2,
+        "price_high": 32.2
+       },
+       {
+        "part": "Disc Brake Anti-Rattle Clip",
+        "position": "Front Lower",
+        "quantity": 2,
+        "price_low": 27.06,
+        "price_high": 27.06
+       },
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Front",
+        "quantity": 1,
+        "price_low": 93.13,
+        "price_high": 93.13
+       },
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Rear",
+        "quantity": 1,
+        "price_low": 93.0,
+        "price_high": 93.0
+       }
+      ],
+      "footnotes": []
+     },
+     {
+      "position": "Front, Both Sides",
+      "labor_low": 153.5,
+      "labor_high": 225.0,
+      "total_low": 305.89,
+      "total_high": 377.39,
+      "parts": [
+       {
+        "part": "Disc Brake Anti-Rattle Clip",
+        "position": "Front Upper",
+        "quantity": 2,
+        "price_low": 32.2,
+        "price_high": 32.2
+       },
+       {
+        "part": "Disc Brake Anti-Rattle Clip",
+        "position": "Front Lower",
+        "quantity": 2,
+        "price_low": 27.06,
+        "price_high": 27.06
+       },
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Front",
+        "quantity": 1,
+        "price_low": 93.13,
+        "price_high": 93.13
+       }
+      ],
+      "footnotes": [
+       "Includes: The removal of component and all necessary components for access, and cleaning component. Does not include: Brake Hydraulic System Bleed. System diagnosis and testing, or a vehicle road test."
+      ]
+     },
+     {
+      "position": "Rear, Both Sides",
+      "labor_low": 153.5,
+      "labor_high": 225.0,
+      "total_low": 246.5,
+      "total_high": 318.0,
+      "parts": [
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Rear",
+        "quantity": 1,
+        "price_low": 93.0,
+        "price_high": 93.0
+       }
+      ],
+      "footnotes": [
+       "Includes: The removal of component and all necessary components for access, and cleaning component. Does not include: Brake Hydraulic System Bleed. System diagnosis and testing, or a vehicle road test."
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "note": "<p>Worn brake pads can result in a loud squeaking or grinding noise while driving, especially at low speeds. Replacing your brake pads early may prevent the <span class=\"ct_null tooltip\">brake rotors</span> from being worn or damaged beyond repair.</p>",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>The brake rotors should be inspected when the pads are replaced and depending on their condition and/or manufacturers recommendations, they may require resurfacing or replacement.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>We recommend braking gently for the first 40 to 50 miles when driving on new pads. This will allow them to adjust to the rotors and help prevent squeaking.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>While it's a safe practice to     use rotors worn or machined to the manufacture's minimum     specification, brake pedal pulsation is more likely to occur with thinner     rotors. If your vehicle is prone to brake pedal pulsation issues,     you may be better off replacing worn rotors instead of having them machined.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Brake repairs are commonly offered at promotional prices that may be lower than the RepairPal price estimate. Make sure you understand exactly which services are included in the advertised price.</p>",
+      "category_name": "Best Practices"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ro": "RO-1002",
+  "vehicle": {
+   "year": 2014,
+   "make": "Ford",
+   "model": "F-150",
+   "base_vehicle": 17977
+  },
+  "complaint_services": [
+   "Serpentine Belt Replacement",
+   "Oil Change",
+   "Brake Pad Replacement",
+   "Brake Pad and Rotor Replacement",
+   "Power Steering Pump Replacement"
+  ],
+  "jobs": [
+   {
+    "year": 2014,
+    "make": "Ford",
+    "model": "F-150",
+    "base_vehicle": 17977,
+    "operation_id": 10,
+    "operation": "Serpentine Belt Replacement",
+    "category": "Powertrain, Engine & Transmission",
+    "zip": "90001",
+    "headline": {
+     "total": {
+      "low": 119.98,
+      "high": 227.91,
+      "independent": {
+       "low": 119.98,
+       "high": 143.98
+      },
+      "dealer": {
+       "low": 182.33,
+       "high": 227.91
+      }
+     },
+     "labor": {
+      "low": 51.17,
+      "high": 125.0
+     },
+     "parts": {
+      "low": 67.27,
+      "high": 102.91,
+      "names": []
+     }
+    },
+    "variants": [],
+    "notes": [
+     {
+      "note": "<p>Over time, serpentine belts crack, become glazed, and can squeak or even break. For optimal performance and reliability, they should be replaced at the recommended interval by the manufacturer.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>We recommend replacing serpentine belts if related components are being repaired and the belts have signs of wear or have over 30,000 miles on them.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>High-quality serpentine belts are less likely to squeak and/or prematurely fail.</p>",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "<p>We recommend replacing all the serpentine belts as a set, so that they wear evenly.</p>",
+      "category_name": "Best Practices"
+     }
+    ]
+   },
+   {
+    "year": 2014,
+    "make": "Ford",
+    "model": "F-150",
+    "base_vehicle": 17977,
+    "operation_id": 107,
+    "operation": "Oil Change",
+    "category": "Powertrain, Engine & Transmission",
+    "zip": "90001",
+    "headline": {
+     "total": {
+      "low": 174.77,
+      "high": 250.67,
+      "independent": {
+       "low": 174.77,
+       "high": 209.72
+      },
+      "dealer": {
+       "low": 200.54,
+       "high": 250.67
+      }
+     },
+     "labor": {
+      "low": 85.28,
+      "high": 125.0
+     },
+     "parts": {
+      "low": 89.49,
+      "high": 125.67,
+      "names": [
+       "Engine Oil Filter",
+       "Engine Oil"
+      ]
+     }
+    },
+    "variants": [],
+    "notes": [
+     {
+      "note": "<p>The engine oil and filter should be replaced at the time and mileage interval recommended by the manufacturer of your vehicle.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Using high-quality, fully synthetic oil can dramatically extend the life of the engine as well as increase fuel efficiency.</p>",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "<p>We recommend using a high-quality engine oil filter. Cheap filters wear more quickly and may not properly keep contaminants out of the engine.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>We recommend replacing the drain plug gasket along with the oil and oil filter.</p>",
+      "category_name": "Best Practices"
+     }
+    ]
+   },
+   {
+    "year": 2014,
+    "make": "Ford",
+    "model": "F-150",
+    "base_vehicle": 17977,
+    "operation_id": 30,
+    "operation": "Brake Pad Replacement",
+    "category": "Brakes",
+    "zip": "90001",
+    "headline": {
+     "total": {
+      "low": 265.5,
+      "high": 685.83,
+      "independent": {
+       "low": 265.5,
+       "high": 318.6
+      },
+      "dealer": {
+       "low": 548.66,
+       "high": 685.83
+      }
+     },
+     "labor": {
+      "low": 153.5,
+      "high": 450.0
+     },
+     "parts": {
+      "low": 112.0,
+      "high": 235.83,
+      "names": [
+       "Disc Brake Pad Set"
+      ]
+     }
+    },
+    "variants": [
+     {
+      "position": "Front and Rear, All",
+      "labor_low": 307.01,
+      "labor_high": 450.0,
+      "total_low": 542.84,
+      "total_high": 685.83,
+      "parts": [
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Front",
+        "quantity": 1,
+        "price_low": 112.0,
+        "price_high": 112.0
+       },
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Rear",
+        "quantity": 1,
+        "price_low": 123.83,
+        "price_high": 123.83
+       }
+      ],
+      "footnotes": []
+     },
+     {
+      "position": "Front, Both Sides",
+      "labor_low": 153.5,
+      "labor_high": 225.0,
+      "total_low": 265.5,
+      "total_high": 337.0,
+      "parts": [
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Front",
+        "quantity": 1,
+        "price_low": 112.0,
+        "price_high": 112.0
+       }
+      ],
+      "footnotes": [
+       "Includes: The removal of component and all necessary components for access, and cleaning component. Does not include: Brake Hydraulic System Bleed. System diagnosis and testing, or a vehicle road test."
+      ]
+     },
+     {
+      "position": "Rear, Both Sides",
+      "labor_low": 153.5,
+      "labor_high": 225.0,
+      "total_low": 277.33,
+      "total_high": 348.83,
+      "parts": [
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Rear",
+        "quantity": 1,
+        "price_low": 123.83,
+        "price_high": 123.83
+       }
+      ],
+      "footnotes": [
+       "Includes: The removal of component and all necessary components for access, and cleaning component. Does not include: Brake Hydraulic System Bleed. System diagnosis and testing, or a vehicle road test."
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "note": "<p>Worn brake pads can result in a loud squeaking or grinding noise while driving, especially at low speeds. Replacing your brake pads early may prevent the <span class=\"ct_null tooltip\">brake rotors</span> from being worn or damaged beyond repair.</p>",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>The brake rotors should be inspected when the pads are replaced and depending on their condition and/or manufacturers recommendations, they may require resurfacing or replacement.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>We recommend braking gently for the first 40 to 50 miles when driving on new pads. This will allow them to adjust to the rotors and help prevent squeaking.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>While it's a safe practice to     use rotors worn or machined to the manufacture's minimum     specification, brake pedal pulsation is more likely to occur with thinner     rotors. If your vehicle is prone to brake pedal pulsation issues,     you may be better off replacing worn rotors instead of having them machined.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Brake repairs are commonly offered at promotional prices that may be lower than the RepairPal price estimate. Make sure you understand exactly which services are included in the advertised price.</p>",
+      "category_name": "Best Practices"
+     }
+    ]
+   },
+   {
+    "year": 2014,
+    "make": "Ford",
+    "model": "F-150",
+    "base_vehicle": 17977,
+    "operation_id": 4453439,
+    "operation": "Brake Pad and Rotor Replacement",
+    "category": "Brakes",
+    "zip": "90001",
+    "headline": {
+     "total": {
+      "low": 600.37,
+      "high": 1615.05,
+      "independent": {
+       "low": 600.37,
+       "high": 720.44
+      },
+      "dealer": {
+       "low": 1292.04,
+       "high": 1615.05
+      }
+     },
+     "labor": {
+      "low": 221.73,
+      "high": 650.0
+     },
+     "parts": {
+      "low": 378.64,
+      "high": 965.05,
+      "names": [
+       "Disc Brake Pad Set",
+       "Disc Brake Rotor"
+      ]
+     }
+    },
+    "variants": [
+     {
+      "position": "Front and Rear, All",
+      "labor_low": 443.46,
+      "labor_high": 650.0,
+      "total_low": 1341.79,
+      "total_high": 1615.05,
+      "parts": [
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Front",
+        "quantity": 1,
+        "price_low": 112.0,
+        "price_high": 112.0
+       },
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Rear",
+        "quantity": 1,
+        "price_low": 123.83,
+        "price_high": 123.83
+       },
+       {
+        "part": "Disc Brake Rotor",
+        "position": "Front",
+        "quantity": 2,
+        "price_low": 299.94,
+        "price_high": 362.56
+       },
+       {
+        "part": "Disc Brake Rotor",
+        "position": "Rear",
+        "quantity": 2,
+        "price_low": 362.56,
+        "price_high": 366.66
+       }
+      ],
+      "footnotes": []
+     },
+     {
+      "position": "Front, Both Sides",
+      "labor_low": 221.73,
+      "labor_high": 325.0,
+      "total_low": 633.67,
+      "total_high": 799.56,
+      "parts": [
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Front",
+        "quantity": 1,
+        "price_low": 112.0,
+        "price_high": 112.0
+       },
+       {
+        "part": "Disc Brake Rotor",
+        "position": "Front",
+        "quantity": 2,
+        "price_low": 299.94,
+        "price_high": 362.56
+       }
+      ],
+      "footnotes": [
+       "Includes: The removal of component and all necessary components for access, and cleaning component. Does not include: Brake Hydraulic System Bleed. System diagnosis and testing, or a vehicle road test."
+      ]
+     },
+     {
+      "position": "Rear, Both Sides",
+      "labor_low": 221.73,
+      "labor_high": 325.0,
+      "total_low": 708.12,
+      "total_high": 815.49,
+      "parts": [
+       {
+        "part": "Disc Brake Pad Set",
+        "position": "Rear",
+        "quantity": 1,
+        "price_low": 123.83,
+        "price_high": 123.83
+       },
+       {
+        "part": "Disc Brake Rotor",
+        "position": "Rear",
+        "quantity": 2,
+        "price_low": 362.56,
+        "price_high": 366.66
+       }
+      ],
+      "footnotes": [
+       "Includes: The removal of component and all necessary components for access, and cleaning component. Does not include: Brake Hydraulic System Bleed. System diagnosis and testing, or a vehicle road test."
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "year": 2014,
+    "make": "Ford",
+    "model": "F-150",
+    "base_vehicle": 17977,
+    "operation_id": 118,
+    "operation": "Power Steering Pump Replacement",
+    "category": "Suspension, Steering & Wheels",
+    "zip": "90001",
+    "headline": null,
+    "variants": [
+     {
+      "position": "Power Steering Pump Replacement",
+      "labor_low": 238.78,
+      "labor_high": 350.0,
+      "total_low": 913.33,
+      "total_high": 1024.55,
+      "parts": [
+       {
+        "part": "Power Steering Pump",
+        "position": "N/A",
+        "quantity": 1,
+        "price_low": 674.55,
+        "price_high": 674.55
+       }
+      ],
+      "footnotes": [
+       "Includes: The removal of component and all necessary components for access, time to add fluid. Does not include: System diagnosis and testing, or a vehicle road test."
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "note": "<p>Unusual noise or difficulty when steering can signal a failing power steering pump.</p>",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "<p>We recommend flushing the power steering fluid when replacing the power steering pump.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>We recommend checking and replacing worn or leaking power steering hoses when replacing the pump.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Be sure to consult your owners manual before adding power steering fluid. Many manufacturers require specific fluid, and use of an incorrect fluid can damage the system.</p>",
+      "category_name": "Best Practices"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ro": "RO-1003",
+  "vehicle": {
+   "year": 2018,
+   "make": "Toyota",
+   "model": "Camry",
+   "base_vehicle": 76507
+  },
+  "complaint_services": [
+   "Oil Change",
+   "Noise Diagnosis",
+   "Spark Plug Replacement",
+   "Engine Mount Replacement"
+  ],
+  "jobs": [
+   {
+    "year": 2018,
+    "make": "Toyota",
+    "model": "Camry",
+    "base_vehicle": 76507,
+    "operation_id": 107,
+    "operation": "Oil Change",
+    "category": "Powertrain, Engine & Transmission",
+    "zip": "90001",
+    "headline": {
+     "total": {
+      "low": 141.85,
+      "high": 219.7,
+      "independent": {
+       "low": 141.85,
+       "high": 170.22
+      },
+      "dealer": {
+       "low": 175.76,
+       "high": 219.7
+      }
+     },
+     "labor": {
+      "low": 85.28,
+      "high": 125.0
+     },
+     "parts": {
+      "low": 56.57,
+      "high": 94.7,
+      "names": []
+     }
+    },
+    "variants": [],
+    "notes": [
+     {
+      "note": "<p>The engine oil and filter should be replaced at the time and mileage interval recommended by the manufacturer of your vehicle.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Using high-quality, fully synthetic oil can dramatically extend the life of the engine as well as increase fuel efficiency.</p>",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "<p>We recommend using a high-quality engine oil filter. Cheap filters wear more quickly and may not properly keep contaminants out of the engine.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>We recommend replacing the drain plug gasket along with the oil and oil filter.</p>",
+      "category_name": "Best Practices"
+     }
+    ]
+   },
+   {
+    "year": 2018,
+    "make": "Toyota",
+    "model": "Camry",
+    "base_vehicle": 76507,
+    "operation_id": 5515,
+    "operation": "Noise Diagnosis",
+    "category": "Diagnosis & Testing",
+    "zip": "90001",
+    "headline": null,
+    "variants": [
+     {
+      "position": "Noise Diagnosis",
+      "labor_low": 170.56,
+      "labor_high": 250.0,
+      "total_low": 170.56,
+      "total_high": 250.0,
+      "parts": [],
+      "footnotes": []
+     }
+    ],
+    "notes": [
+     {
+      "note": "<p>Being able to duplicate the concern with a technician listening is critical in correcting noise complaints.</p>",
+      "category_name": "Common Misdiagnoses"
+     }
+    ]
+   },
+   {
+    "year": 2018,
+    "make": "Toyota",
+    "model": "Camry",
+    "base_vehicle": 76507,
+    "operation_id": 128,
+    "operation": "Spark Plug Replacement",
+    "category": "Powertrain, Engine & Transmission",
+    "zip": "90001",
+    "headline": {
+     "total": {
+      "low": 254.32,
+      "high": 494.64,
+      "independent": {
+       "low": 254.32,
+       "high": 305.18
+      },
+      "dealer": {
+       "low": 395.71,
+       "high": 494.64
+      }
+     },
+     "labor": {
+      "low": 170.56,
+      "high": 375.0
+     },
+     "parts": {
+      "low": 52.44,
+      "high": 119.64,
+      "names": [
+       "Spark Plug"
+      ]
+     }
+    },
+    "variants": [],
+    "notes": [
+     {
+      "note": "<p>To prevent ignition misfires and Check Engine Light problems, we recommend using only high-quality spark plugs, and preferably spark plugs from the OEM.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Spark plugs have different ratings and it's important that the correct ones are used.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Failing spark plugs can cause the engine to run rough and misfire, which can trigger the Check Engine Light. Continuing to drive under these conditions can damage the catalytic converter.</p>",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "<p>Spark plug terminals wear down over time and can lead to engine misfires. At minimum, they need to be replaced at the mileage specified by the vehicle manufacturer.</p>",
+      "category_name": "Best Practices"
+     }
+    ]
+   },
+   {
+    "year": 2018,
+    "make": "Toyota",
+    "model": "Camry",
+    "base_vehicle": 76507,
+    "operation_id": 75,
+    "operation": "Engine Mount Replacement",
+    "category": "Powertrain, Engine & Transmission",
+    "zip": "90001",
+    "headline": {
+     "total": {
+      "low": 472.8,
+      "high": 2172.7,
+      "independent": {
+       "low": 472.8,
+       "high": 567.36
+      },
+      "dealer": {
+       "low": 1738.16,
+       "high": 2172.7
+      }
+     },
+     "labor": {
+      "low": 221.73,
+      "high": 1700.0
+     },
+     "parts": {
+      "low": 234.02,
+      "high": 578.64,
+      "names": [
+       "Engine Mount"
+      ]
+     }
+    },
+    "variants": [],
+    "notes": [
+     {
+      "note": "<p>Several mounts can support the engine and transmission. It is important to provide as much information as possible when ordering a new mount so the correct part is obtained.</p>",
+      "category_name": "Best Practices"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ro": "RO-1004",
+  "vehicle": {
+   "year": 2015,
+   "make": "Subaru",
+   "model": "Outback",
+   "base_vehicle": 3248
+  },
+  "complaint_services": [
+   "Power Steering",
+   "Oil Change",
+   "Engine Oil",
+   "Serpentine Belt Replacement",
+   "Drive Belt",
+   "Coolant Change",
+   "Transmission Fluid Change"
+  ],
+  "jobs": [
+   {
+    "year": 2015,
+    "make": "Subaru",
+    "model": "Outback",
+    "base_vehicle": 3248,
+    "operation_id": 290,
+    "operation": "Power Steering System Leak Inspection",
+    "category": "Suspension, Steering & Wheels",
+    "zip": "90001",
+    "headline": null,
+    "variants": [
+     {
+      "position": "Power Steering System Leak Inspection",
+      "labor_low": 85.28,
+      "labor_high": 125.0,
+      "total_low": 85.28,
+      "total_high": 125.0,
+      "parts": [],
+      "footnotes": [
+       "Includes: Time to add fluid to the system, start engine and turn steering wheel to right and left lock positions. Raise and support Vehicle. Visual inspect lines, pump, Rack/Gear, and belt. Does not include:  A vehicle road test."
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "note": "<p>There are several systems that can leak oil. Each fluid tends to be a different color, which can help to identify the leaking system.</p>\r\n<ul>\r\n<li>Engine oil tends to be brown or black. It can be an amber color if it's new oil&nbsp;</li>\r\n<li>Power steering fluid can be many colors: clear, brown, green or red&nbsp;</li>\r\n<li>Automatic transmission fluid is reddish in color&nbsp;</li>\r\n<li>Engine coolant is green, red, orange, or clear. It has a watery consistency different from oil&nbsp;</li>\r\n</ul>",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "<p>Excessive noise may be noted from the power steering pump if the fluid level is low.</p>",
+      "category_name": "Common Symptoms"
+     }
+    ]
+   },
+   {
+    "year": 2015,
+    "make": "Subaru",
+    "model": "Outback",
+    "base_vehicle": 3248,
+    "operation_id": 5519,
+    "operation": "Engine Oil Light Diagnosis",
+    "category": "Diagnosis & Testing",
+    "zip": "90001",
+    "headline": null,
+    "variants": [
+     {
+      "position": "Engine Oil Light Diagnosis",
+      "labor_low": 170.56,
+      "labor_high": 250.0,
+      "total_low": 170.56,
+      "total_high": 250.0,
+      "parts": [],
+      "footnotes": []
+     }
+    ],
+    "notes": []
+   },
+   {
+    "year": 2015,
+    "make": "Subaru",
+    "model": "Outback",
+    "base_vehicle": 3248,
+    "operation_id": 52,
+    "operation": "Coolant Change",
+    "category": "Powertrain, Engine & Transmission",
+    "zip": "90001",
+    "headline": null,
+    "variants": [
+     {
+      "position": "Coolant Change",
+      "labor_low": 187.62,
+      "labor_high": 275.0,
+      "total_low": 424.58,
+      "total_high": 511.96,
+      "parts": [
+       {
+        "part": "Engine Coolant / Antifreeze",
+        "position": "N/A",
+        "quantity": 8,
+        "price_low": 236.96,
+        "price_high": 236.96
+       }
+      ],
+      "footnotes": [
+       "Includes: Connecting, disconnecting of equipment, and performing the coolant flush. Does not include: Removal or replacement of any components, System diagnosis, testing, or a vehicle road test"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "note": "<p>Engine coolant should be changed according to the vehicle manufacturers recommended replacement interval.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Dirty or smelly coolant indicates that a system flush may be needed.</p>",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "<p>To help prevent future issues, we recommend replacing the thermostat when the cooling system has been opened for repairs (e.g. water pump or radiator replacement) or during a system flush.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Before a coolant flush, the entire cooling system should be inspected and repairs made before performing the flush.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>It is very important that the correct type of engine coolant is used. Please see your owners manual for the correct type.</p>",
+      "category_name": "Best Practices"
+     }
+    ]
+   },
+   {
+    "year": 2015,
+    "make": "Subaru",
+    "model": "Outback",
+    "base_vehicle": 3248,
+    "operation_id": 158,
+    "operation": "Transmission Fluid Change",
+    "category": "Powertrain, Engine & Transmission",
+    "zip": "90001",
+    "headline": {
+     "total": {
+      "low": 300.02,
+      "high": 539.35,
+      "independent": {
+       "low": 300.02,
+       "high": 360.02
+      },
+      "dealer": {
+       "low": 431.48,
+       "high": 539.35
+      }
+     },
+     "labor": {
+      "low": 102.34,
+      "high": 150.0
+     },
+     "parts": {
+      "low": 197.68,
+      "high": 389.35,
+      "names": [
+       "Automatic Transmission Fluid"
+      ]
+     }
+    },
+    "variants": [],
+    "notes": [
+     {
+      "note": "<p>We recommend changing the transmission fluid every 30,000&ndash;40,000 miles under normal conditions. If the transmission has a filter, that should be replaced as well. If you operate your vehicle under severe conditions (e.g. extreme weather, towing, or a lot of stop-and-go traffic), the transmission should be serviced every 20,000&ndash;30,000 miles.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Your repair shop may recommend a transmission fluid flush, which will require up to 16 quarts of transmission fluid. This will increase the parts and labor price when compared to a normal drain and fill of the transmission.</p>",
+      "category_name": "Best Practices"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "ro": "RO-1005",
+  "vehicle": {
+   "year": 2017,
+   "make": "Volkswagen",
+   "model": "Jetta",
+   "base_vehicle": 75890
+  },
+  "complaint_services": [
+   "Oil Change",
+   "Spark Plug Replacement",
+   "Valve Cover Gasket Replacement",
+   "Timing Chain Replacement"
+  ],
+  "jobs": [
+   {
+    "year": 2017,
+    "make": "Volkswagen",
+    "model": "Jetta",
+    "base_vehicle": 75890,
+    "operation_id": 107,
+    "operation": "Oil Change",
+    "category": "Powertrain, Engine & Transmission",
+    "zip": "90001",
+    "headline": {
+     "total": {
+      "low": 145.54,
+      "high": 192.07,
+      "independent": {
+       "low": 145.54,
+       "high": 174.65
+      },
+      "dealer": {
+       "low": 153.66,
+       "high": 192.07
+      }
+     },
+     "labor": {
+      "low": 58.84,
+      "high": 86.25
+     },
+     "parts": {
+      "low": 86.7,
+      "high": 105.82,
+      "names": []
+     }
+    },
+    "variants": [],
+    "notes": [
+     {
+      "note": "<p>The engine oil and filter should be replaced at the time and mileage interval recommended by the manufacturer of your vehicle.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Using high-quality, fully synthetic oil can dramatically extend the life of the engine as well as increase fuel efficiency.</p>",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "<p>We recommend using a high-quality engine oil filter. Cheap filters wear more quickly and may not properly keep contaminants out of the engine.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>We recommend replacing the drain plug gasket along with the oil and oil filter.</p>",
+      "category_name": "Best Practices"
+     }
+    ]
+   },
+   {
+    "year": 2017,
+    "make": "Volkswagen",
+    "model": "Jetta",
+    "base_vehicle": 75890,
+    "operation_id": 128,
+    "operation": "Spark Plug Replacement",
+    "category": "Powertrain, Engine & Transmission",
+    "zip": "90001",
+    "headline": null,
+    "variants": [
+     {
+      "position": "Spark Plug Replacement",
+      "labor_low": 254.98,
+      "labor_high": 373.75,
+      "total_low": 289.94,
+      "total_high": 483.75,
+      "parts": [
+       {
+        "part": "Spark Plug",
+        "position": "N/A",
+        "quantity": 4,
+        "price_low": 34.96,
+        "price_high": 110.0
+       }
+      ],
+      "footnotes": [
+       "Includes: The removal of component and all necessary components for access. Does not include: System diagnosis, testing, or a vehicle road test."
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "note": "<p>To prevent ignition misfires and Check Engine Light problems, we recommend using only high-quality spark plugs, and preferably spark plugs from the OEM.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Spark plugs have different ratings and it's important that the correct ones are used.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Failing spark plugs can cause the engine to run rough and misfire, which can trigger the Check Engine Light. Continuing to drive under these conditions can damage the catalytic converter.</p>",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "<p>Spark plug terminals wear down over time and can lead to engine misfires. At minimum, they need to be replaced at the mileage specified by the vehicle manufacturer.</p>",
+      "category_name": "Best Practices"
+     }
+    ]
+   },
+   {
+    "year": 2017,
+    "make": "Volkswagen",
+    "model": "Jetta",
+    "base_vehicle": 75890,
+    "operation_id": 165,
+    "operation": "Valve Cover Gasket Replacement",
+    "category": "Powertrain, Engine & Transmission",
+    "zip": "90001",
+    "headline": null,
+    "variants": [
+     {
+      "position": "Valve Cover Gasket Replacement",
+      "labor_low": 1294.52,
+      "labor_high": 1897.5,
+      "total_low": 1343.18,
+      "total_high": 1954.88,
+      "parts": [
+       {
+        "part": "Engine Valve Cover Gasket",
+        "position": "N/A",
+        "quantity": 1,
+        "price_low": 48.66,
+        "price_high": 57.38
+       }
+      ],
+      "footnotes": [
+       "Includes: The removal of component and all necessary components for access. Does not include: System diagnosis, testing, or a vehicle road test. This operation is to be used for applications of both gasket material or a liquid sealant based on application"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "note": "<p>Valve cover gaskets need to be replaced when they begin to leak oil. They can damage other engine components, especially belts and hoses.</p>",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "<p>Oil leaking from valve cover gaskets can result in a burning smell coming from under the hood.</p>",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "<p>Using high-quality valve cover gaskets will reduce the chance of recurring leaks and additional repairs.</p>",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Components such as spark plug tube seals and grommets can also leak oil, which can be mistaken for a leaking valve cover gasket. The seals and the valve cover gasket should always be replaced together. Some valve cover gasket kits may not include these seals and grommets, in that case the RepairPal estimate would not include them either and adding them could result in an additional cost for parts and labor to the customer.</p>\n",
+      "category_name": "Common Misdiagnoses"
+     },
+     {
+      "note": "<p>When replacing the valve cover gasket, we recommend having a valve adjustment performed and Cam Seals replaced if applicable. Since the valve cover is removed to adjust the valves or replaceing the Cam Seals, this will save in labor costs. These will add to labor and parts cost as these are not included in original estimate.</p>\n",
+      "category_name": "Best Practices"
+     }
+    ]
+   },
+   {
+    "year": 2017,
+    "make": "Volkswagen",
+    "model": "Jetta",
+    "base_vehicle": 75890,
+    "operation_id": 4442,
+    "operation": "Timing Chain Replacement",
+    "category": "Powertrain, Engine & Transmission",
+    "zip": "90001",
+    "headline": null,
+    "variants": [
+     {
+      "position": "Timing Chain Replacement",
+      "labor_low": 1431.82,
+      "labor_high": 2098.75,
+      "total_low": 2595.04,
+      "total_high": 3291.99,
+      "parts": [
+       {
+        "part": "Engine Timing Cover Seal",
+        "position": "N/A",
+        "quantity": 1,
+        "price_low": 6.67,
+        "price_high": 6.67
+       },
+       {
+        "part": "Engine Timing Chain",
+        "position": "N/A",
+        "quantity": 1,
+        "price_low": 264.98,
+        "price_high": 264.98
+       },
+       {
+        "part": "Engine Timing Chain Guide",
+        "position": "Upper",
+        "quantity": 1,
+        "price_low": 45.18,
+        "price_high": 45.18
+       },
+       {
+        "part": "Engine Timing Chain Guide",
+        "position": "Lower",
+        "quantity": 1,
+        "price_low": 13.76,
+        "price_high": 43.78
+       },
+       {
+        "part": "Engine Timing Chain Tensioner",
+        "position": "N/A",
+        "quantity": 1,
+        "price_low": 118.31,
+        "price_high": 118.31
+       },
+       {
+        "part": "Engine Crankshaft Seal",
+        "position": "Front",
+        "quantity": 1,
+        "price_low": 32.78,
+        "price_high": 32.78
+       },
+       {
+        "part": "Engine Crankshaft Seal",
+        "position": "Rear",
+        "quantity": 1,
+        "price_low": 321.64,
+        "price_high": 321.64
+       },
+       {
+        "part": "Engine Timing Cover Gasket",
+        "position": "N/A",
+        "quantity": 1,
+        "price_low": 93.32,
+        "price_high": 93.32
+       },
+       {
+        "part": "Engine Coolant / Antifreeze",
+        "position": "N/A",
+        "quantity": 9,
+        "price_low": 266.58,
+        "price_high": 266.58
+       }
+      ],
+      "footnotes": [
+       "Includes: The removal of all necessary components for access to replace the chain, and any necessary adjustments. Does not include: System diagnosis, testing, or a vehicle road test."
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "note": "<p>A worn timing chain or related components could result in a rattling noise from the front of the engine.</p>\n",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "<p>In the event of a stretched timing chain a CEL condition is likely and there could be engine performance concerns if the chain slips from the intended timing position as well.</p>\n",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "<p>Though uncommon, a broken timing chain would cause the engine not to start and may result in severe internal engine damage.</p>\n",
+      "category_name": "Common Symptoms"
+     },
+     {
+      "note": "<p>Chain guides and tensioners are commonly replaced during this repair.</p>\n",
+      "category_name": "Best Practices"
+     },
+     {
+      "note": "<p>Since this service requires removal of the timing cover, it is commonly recommended to replace the water pump (if driven by the timing chain) , as well as the valve cover gasket/cylinder head cover gasket, and front seal(s) at the same time, unless they have been recently serviced. Some vehicle configurations may require removal of the main oil pan and/or sub oil pan to remove the front timing cover as well. These would be considered add-on repairs and are not included in this estimate.</p>\n",
+      "category_name": "Best Practices"
+     }
+    ]
+   }
+  ]
+ }
+]
