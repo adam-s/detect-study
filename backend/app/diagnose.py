@@ -2,6 +2,8 @@ import asyncio
 import json
 from pathlib import Path
 
+from .debug import DEBUG
+
 SOUND_DIR = Path(__file__).resolve().parents[2] / "sound-diagnostics"
 PREDICT = SOUND_DIR / "app" / "predict.py"
 
@@ -18,6 +20,7 @@ CANNED = {
 
 async def diagnose(wav: Path) -> dict:
   """Run predict.py as a subprocess; fall back to the a canned result on any failure."""
+  DEBUG("diagnose", "spawning predict.py", lambda: {"wav": wav.name})
   try:
     proc = await asyncio.create_subprocess_exec(
       "uv", "run", str(PREDICT), str(wav), "--json",
@@ -27,7 +30,9 @@ async def diagnose(wav: Path) -> dict:
     )
     out, _err = await asyncio.wait_for(proc.communicate(), timeout=180)
     if proc.returncode == 0:
-      return json.loads(out.decode())
-  except (TimeoutError, json.JSONDecodeError, FileNotFoundError, OSError):
-    pass
+      result = json.loads(out.decode())
+      DEBUG("diagnose", "live result", lambda: {"verdict": result.get("verdict"), "p": result.get("fault_probability")})
+      return result
+  except (TimeoutError, json.JSONDecodeError, FileNotFoundError, OSError) as e:
+    DEBUG("diagnose", "subprocess failed → fallback", lambda: {"error": type(e).__name__})
   return {"file": wav.name, **CANNED}

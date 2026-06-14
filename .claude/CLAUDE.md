@@ -1,48 +1,44 @@
 # `.claude/` — operating instructions
 
-> **The goal (north star).** This repo is a **teaching harness**, not a product.
-> Its purpose is to help the user re-learn **Python, TypeScript, Chrome
-> extensions, Postgres, and React** by rebuilding a *Detect-Auto-shaped* system
-> from scratch — a fake shop site + FastAPI/Postgres backend + Chrome-extension
+> **The goal (north star).** This repo is a personal rebuild of a
+> *Detect-Auto-shaped* system from scratch with best-in-class tools — a fake shop
+> site + FastAPI/Postgres backend (and a TypeScript port) + Chrome-extension
 > side-panel chat, fronting a Pydantic-AI diagnostic workflow grounded by the
-> `sound-diagnostics` model. The system is the vehicle; the **learning is the
-> product.**
+> `sound-diagnostics` model. It doubles as a study repo for refreshing **Python,
+> TypeScript, Chrome extensions, Postgres, and React**, but the deliverable is a
+> working system.
 >
 > Everything below serves that end. When a decision is unclear, prefer the option
-> that makes the user *recall and write the code themselves*, over the option that
-> finishes faster.
+> that keeps the system correct, simple, and consistent with the code already here.
 
 This directory configures how Claude works in this repo. Read
 [reference/anthropic-conventions.md](reference/anthropic-conventions.md) for the
 authoritative file formats (skills, hooks, sub-agents, settings).
 
-## The defining constraint: Claude scaffolds, the user builds
+## Operating mode: Claude implements the code
 
-This is the rule that makes this repo different from a normal one. **Claude does
-not build the application.** The user writes the backend, the extension, the site,
-and the agent themselves — by hand, from memory — because typing it is how the
-skill comes back. Claude's job is to author the *teaching scaffolding* around that:
+Claude writes the application code directly — backend, extension, site, tooling —
+plus the docs that describe it. **The earlier lesson-first mode is retired:** the
+repo no longer runs on `.md` lessons that the user retypes by hand, and **no new
+lessons are written.** When implementing:
 
-- **Plan docs** (`docs/plan/`) — the architecture and the phase sequence.
-- **Lesson docs** (`docs/lessons/`) — one per phase, in a "spell-it-out then
-  fade" style: full worked code first (the user retypes it), fading to
-  fill-in-the-blank, then to recall cards as the skill returns.
-- **Worksheets** (`worksheets/`) — runnable, self-testing drills (see below).
-
-So Claude *does* write code — but only inside teaching artifacts (worksheet
-scaffolds, lesson examples), never the shipping application. If a request would
-have Claude implement an app feature outright, pause and convert it into a lesson
-or worksheet that gets the user to write it. The exception is when the user
-explicitly asks for a reference implementation to study.
+- **Match the surrounding code** — the style, naming, and structure of the
+  file/package you're editing. Verify with the package's typecheck/tests.
+- **Plan docs** (`docs/plan/`) still hold the architecture and the build map; keep
+  them current as the system changes.
+- **`docs/lessons/`** are historical artifacts from the retired mode — reference
+  only, not added to.
+- **Worksheets** (`worksheets/`) remain valid as optional self-testing drills (see
+  below); they are independent of the retired lesson mode.
 
 ## Layout
 
 - `docs/plan/` — the master plan and the data contract; the map of the build.
-- `docs/lessons/` — per-phase teaching docs, designed one phase ahead of where
-  the user is coding.
+- `docs/lessons/` — historical per-phase teaching docs from the retired
+  lesson-first mode; reference only, not added to.
 - `worksheets/` — self-testing skill drills.
 - `docs/pydantic/` — field studies of real patterns in `pydantic_ai`
-  (`BASIC_*`/`ADVANCED_*`), the model the lessons and worksheets imitate.
+  (`BASIC_*`/`ADVANCED_*`), which the worksheets imitate.
 - `reference/` — distilled docs and standards, lazy-loaded when relevant.
 - `sound-diagnostics/` — the existing audio→fault model the backend wraps;
   treat it as a dependency to integrate, not code to rebuild.
@@ -112,12 +108,8 @@ When **explaining a concept, result, or finding to the user**, write so a sharp
 sentences, and either avoid jargon or define it in passing. Explain *why it
 matters*, not just what happened.
 
-Because the learning is the product, lean further than usual toward making the
-user do the recall: when they are stuck, prefer a hint or a leading question over
-the finished answer, and reveal the full solution only when asked or when the
-struggle has stopped being productive. This governs the conversational
-explanation only — it does not dumb down the artifacts: lesson docs, plan docs,
-and worksheet scaffolds stay precise.
+This plain-language guidance governs the conversational explanation only — it does
+not dumb down the artifacts: code, plan docs, and worksheet scaffolds stay precise.
 
 ## Decisions (settled)
 
@@ -125,8 +117,10 @@ Short append-only log of decisions that are *final* (recorded only after we've
 finished discussing them). One bullet each; open or under-evaluation items don't
 belong here.
 
-- **Operating mode** — Claude authors teaching scaffolds (plan/lesson/worksheet);
-  the user writes the application by hand to re-learn it.
+- **Operating mode** — Claude implements the application code directly (backend,
+  extension, site, tooling) plus its docs. The earlier lesson-first mode, where
+  Claude wrote only `.md` lessons and the user retyped the code, is **retired**;
+  no new lessons.
 - **Stack — best tool, not the incumbent's tool.** The target company was unhappy
   with their existing AI and wants it re-architected; so we choose best-in-class
   (FastAPI + async SQLAlchemy 2.0 + Postgres + Pydantic AI + SSE; React/Vite
@@ -138,5 +132,4 @@ belong here.
   flows into the real Detect Auto extension; the schema is reconstructed from that
   contract, not invented.
 - **Iteration** — vertical slice first: one car walks the entire path end-to-end
-  before the data widens to five. Lessons are designed one phase ahead of the
-  build.
+  before the data widens to five.

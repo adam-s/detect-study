@@ -3,10 +3,12 @@
 > A 48-hour re-learning build. We reconstruct a *Detect-Auto-shaped* system from scratch —
 > best-in-class stack, our own architecture — to refresh **Python, TypeScript, Chrome
 > extension, Postgres, React**, and to have a real **AI workflow chat** story for the
-> interview. This file is the map. Each phase links to a lesson doc (written later) that
-> sits in the VS Code side panel while you code.
+> interview. This file is the map of phases and the build order.
 
-**This doc contains no code.** Code lives only in the per-phase lesson `.md`s.
+> **Note — operating mode changed.** This repo started lesson-first (Claude wrote `.md`
+> lessons; the human retyped the code). That mode is **retired**: Claude now implements the
+> code directly, and **no new lessons are written.** The phase map below still stands; the
+> "How the lessons work" section is kept only as a record of the old workflow.
 
 ---
 
@@ -48,7 +50,11 @@ APIs; we scrape a page, so this is the one new substrate piece).
 
 ---
 
-## 2. How the lessons work (pedagogy)
+## 2. How the lessons worked (pedagogy) — retired
+
+> **Historical.** This describes the old lesson-first workflow, now retired (see the note at
+> the top). Claude implements the code directly today; no new lessons are written. Kept as a
+> record of how the early phases were built.
 
 You said: *"I don't remember anything — spell it out at the start, I type it in and hope
 the synapses fire."* So lessons use **worked examples that fade**:
