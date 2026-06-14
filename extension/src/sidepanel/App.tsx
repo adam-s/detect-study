@@ -349,9 +349,7 @@ export function App() {
               return (
                 <div key={i} className="rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
                   <p className="mb-2">{m.summary}</p>
-                  {!est ? (
-                    <p className="text-gray-500">No itemized estimate available.</p>
-                  ) : (
+                  {est && (
                     <>
                       <div className="mb-3 rounded-lg bg-blue-50 px-3 py-2">
                         <div className="text-[12px] text-gray-500">{est.operation}</div>
