@@ -1,7 +1,13 @@
 packages:
   - "fake-site"
   - "extension"
-allowBuilds:
-  esbuild: set this to true or false
+  - "backend-typescript"
+
+# esbuild/protobufjs ship prebuilt binaries; their postinstall scripts are safe here.
+# Approve them so `pnpm run` doesn't gate on ERR_PNPM_IGNORED_BUILDS (pnpm 11).
 onlyBuiltDependencies:
   - esbuild
+  - protobufjs
+
+# this is a local teaching harness — don't block `pnpm test`/`pnpm dev` on a deps re-check.
+verifyDepsBeforeRun: false
