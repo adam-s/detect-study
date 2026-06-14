@@ -43,9 +43,6 @@ class DiagnosisOut(BaseModel):
   engine_knock_probability: float
   top_causes: list[CauseOut]
 
-class TurnRequest(BaseModel):
-  repair_order_id: int
-
 class DueItemOut(_Orm):
   job_category: str
   status: str

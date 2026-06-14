@@ -69,6 +69,27 @@ export function App() {
     fetch(`${API}/repair-orders`).then((r) => r.json()).then(setCars).catch(() => {});
   }, []);
 
+  // Keep refs to the latest ro/resetChat so the message listener below can be
+  // registered once yet always see current values (no stale closures).
+  const roRef = useRef(ro);
+  roRef.current = ro;
+  const resetChatRef = useRef(() => {});
+
+  // Follow the page: when the user navigates the fake site to another RO — by typing
+  // ?ro=N in the address bar or clicking an in-page nav button — the content script
+  // broadcasts RO_CHANGED. Adopt the new car and reset the chat, just like the dropdown.
+  useEffect(() => {
+    const onMsg = (msg: { type?: string; ro?: ScrapedRO }) => {
+      if (msg?.type !== 'RO_CHANGED' || !msg.ro) return;
+      if (msg.ro.id === roRef.current?.id) return; // already showing this car
+      resetChatRef.current();
+      setError(null);
+      setRo(msg.ro);
+    };
+    chrome.runtime.onMessage.addListener(onMsg);
+    return () => chrome.runtime.onMessage.removeListener(onMsg);
+  }, []);
+
   // open the chat with the sound step once a car is loaded
   useEffect(() => {
     if (ro && messages.length === 0) {
@@ -91,6 +112,7 @@ export function App() {
     setChatBusy(false);
     setDraft('');
   }
+  resetChatRef.current = resetChat;
 
   async function goTo(roId: number) {
     const [t] = await chrome.tabs.query({ active: true, currentWindow: true });

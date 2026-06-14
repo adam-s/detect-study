@@ -9,6 +9,10 @@
  * Covers: each car, the no-estimate edge case, a no-clip car, the no-RO error state,
  * the upload widget, and the free-text composer.
  *
+ * Also runs a live navigation e2e (when the fake site is up): drives the REAL content
+ * script — an in-page nav button (pushState) and an address-bar reload — and asserts
+ * the panel's car selector follows. Skipped if :5173 is down.
+ *
  *   cd extension && node scripts/snapshot.mjs [--label=round1] [--headed]
  *
  * Part photos load from the live backend (:8000/parts/*), so start it first (scripts/dev.sh).
@@ -35,6 +39,7 @@ const OUT = resolve(EXT, '.snapshots', LABEL);
 mkdirSync(OUT, { recursive: true });
 const HEADLESS = !args.headed;
 const WIDTH = Number(args.width ?? 360);
+const SITE_URL = 'http://localhost:5173';
 
 // Runs in the page BEFORE the app boots: fake the scrape + the backend for ONE scenario `s`.
 const STUB = (s) => {
@@ -169,6 +174,59 @@ const SCENARIOS = [
   },
 ];
 
+// ── live navigation e2e ───────────────────────────────────────────────────
+// The content script must broadcast RO_CHANGED whenever the rendered car changes,
+// and the panel must adopt it. We drive the real fake site two ways and assert the
+// panel's <select> follows. Returns a problem count (0 = clean), 0 if site is down.
+async function siteUp() {
+  try { return (await fetch(SITE_URL, { signal: AbortSignal.timeout(2500) })).ok; }
+  catch { return false; }
+}
+
+async function navCheck(ctx, extId) {
+  if (!(await siteUp())) {
+    console.log(`  ! navigation: ${SITE_URL} down — skipped (start it with scripts/dev.sh)`);
+    return 0;
+  }
+  console.log('\nnavigation e2e (live content script)');
+  const site = await ctx.newPage();
+  await site.goto(`${SITE_URL}/?ro=1`);
+  await site.waitForSelector('[data-field="ro-id"]', { state: 'attached' });
+
+  const panel = await ctx.newPage();
+  await panel.setViewportSize({ width: WIDTH, height: 820 });
+  const errors = [];
+  panel.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  panel.on('pageerror', (e) => errors.push('PAGEERROR ' + e.message));
+  await panel.goto(`chrome-extension://${extId}/sidepanel.html`);
+  await panel.waitForTimeout(800);
+
+  let problems = 0;
+  // helper: assert the panel selector reached `id` after some navigation
+  const expect = async (label, id, file) => {
+    const v = await panel.locator('select').inputValue();
+    await panel.screenshot({ path: resolve(OUT, file), fullPage: true });
+    if (v === String(id)) { process.stdout.write(`  ✓ ${label} → panel selector = ${id}\n`); }
+    else { console.log(`  ✗ ${label} → panel selector = "${v}", expected "${id}"`); problems += 1; }
+  };
+
+  // 1) in-page nav button (pushState, no reload) → Subaru (id 4)
+  await site.getByRole('button', { name: /Subaru Outback/ }).click();
+  await site.waitForTimeout(1500); // refetch + re-render + observer debounce + message hop
+  await expect('in-page nav (pushState)', 4, 'navigation-after-inpage.png');
+
+  // 2) address-bar / full reload → Camry (id 3); content script re-injects fresh
+  await site.goto(`${SITE_URL}/?ro=3`);
+  await site.waitForSelector('[data-field="ro-id"]', { state: 'attached' });
+  await panel.waitForTimeout(1500);
+  await expect('address-bar reload', 3, 'navigation-after-reload.png');
+
+  if (errors.length) { console.log(`  ✗ navigation: console errors:\n      ${errors.join('\n      ')}`); problems += 1; }
+  await site.close();
+  await panel.close();
+  return problems;
+}
+
 async function main() {
   console.log(`\nDetect Study red-team snapshot  ·  ${WIDTH}px  ·  ${OUT}\n`);
   const userDataDir = mkdtempSync(resolve(tmpdir(), 'detect-snap-'));
@@ -207,6 +265,9 @@ async function main() {
     }
     await page.close();
   }
+
+  problems += await navCheck(ctx, extId);
+
   await ctx.close();
   console.log(problems ? `\n✗ ${problems} scenario(s) had problems\n` : `\n✓ all scenarios clean (no console errors)\n`);
   console.log('output:', OUT, '\n');

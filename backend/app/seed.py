@@ -35,6 +35,7 @@ def seed_civic(session, cats: dict[str, JobCategory]) -> None:
         MaintenanceRecord(job_category=cats["Oil Change"],    mileage=95_000, performed_at=date(2024, 9, 1)),
     ]
     session.add(civic)
+
 def seed_f150(session, cats):
     truck = Vehicle(vin="1FTFW1EF0EF000002", year=2014, make="Ford", model="F-150", mileage=142_000)
     RepairOrder(ro_number="RO-1002", vehicle=truck,
@@ -47,7 +48,6 @@ def seed_f150(session, cats):
     truck.maintenance = [MaintenanceRecord(job_category=cats["Serpentine Belt"], mileage=65_000, performed_at=date(2019, 3, 1))]
     session.add(truck)
 
-
 def seed_camry(session, cats):
     camry = Vehicle(vin="4T1BF1FK0JU000003", year=2018, make="Toyota", model="Camry", mileage=71_000)
     RepairOrder(ro_number="RO-1003", vehicle=camry,
@@ -57,7 +57,6 @@ def seed_camry(session, cats):
     # oil change overdue: last at 64k, interval 5k → due by 69k, now 71k
     camry.maintenance = [MaintenanceRecord(job_category=cats["Oil Change"], mileage=64_000, performed_at=date(2024, 1, 1))]
     session.add(camry)
-
 
 def seed_outback(session, cats):
     car = Vehicle(vin="4S4BSANC0F0000004", year=2015, make="Subaru", model="Outback", mileage=120_000)
@@ -69,7 +68,6 @@ def seed_outback(session, cats):
     )
     car.maintenance = [MaintenanceRecord(job_category=cats["Power Steering"], mileage=55_000, performed_at=date(2019, 6, 1))]
     session.add(car)
-
 
 def seed_jetta(session, cats):
     jetta = Vehicle(vin="3VWLA7AJ0HM000005", year=2017, make="VW", model="Jetta", mileage=88_000)

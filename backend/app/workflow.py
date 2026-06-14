@@ -44,7 +44,6 @@ _g = GraphBuilder(
   output_type=Question | RecommendationCard,  # type: ignore[arg-type]  # union works at runtime; stub is over-strict
 )
 
-
 @_g.step
 async def turn(ctx: StepContext[DiagState, WorkflowDeps, None]) -> Question | RecommendationCard:
   """One workflow turn: ask the next question, or — once we have enough answers — recommend."""
