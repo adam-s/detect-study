@@ -133,7 +133,7 @@ def exercise(expected):
 @exercise(expected=7)
 def ex01_two_sum_complement():
     target, n = 10, 3
-    return ____
+    return target - n
 
 
 # 2. the LOOKUP — a dict maps a value to the index where we saw it -----------
@@ -201,7 +201,6 @@ def ex06_longest_substring_full():
         last[c] = i
         best = ____
     return best
-
 
 # =========================================================================== #
 #  PROBLEM 3 — VALID PALINDROME  (two pointers converging from both ends)     #

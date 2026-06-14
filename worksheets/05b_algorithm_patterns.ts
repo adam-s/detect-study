@@ -143,7 +143,7 @@ function eq(a: unknown, b: unknown): boolean {
 // HINT:  target - n
 ex('ex01_two_sum_complement', 7, () => {
   const target = 10, n = 3;
-  return ____;
+  return target - n;
 });
 
 // 2. the LOOKUP — a Map maps a value to the index where we saw it ------------
@@ -153,7 +153,7 @@ ex('ex02_two_sum_lookup', 1, () => {
   const seen = new Map<number, number>([[3, 0], [7, 1]]); // value -> index
   const target = 10, n = 3;
   const complement = target - n;
-  return seen.get(____);
+  return seen.get(complement);
 });
 
 // 3. twoSum FULL — one pass; return both indices when the partner is seen ----
@@ -164,7 +164,7 @@ ex('ex03_two_sum_full', [2, 3], () => {
   const seen = new Map<number, number>(); // value -> index
   for (let i = 0; i < nums.length; i++) {
     const n = nums[i];
-    if (seen.has(target - n)) return [____, i];
+    if (seen.has(target - n)) return [seen.get(target - n), i];
     seen.set(n, i);
   }
   return [];
@@ -182,7 +182,7 @@ ex('ex03_two_sum_full', [2, 3], () => {
 // HINT:  i - start + 1
 ex('ex04_window_length', 4, () => {
   const start = 2, i = 5;
-  return ____;
+  return i - start + 1;
 });
 
 // 5. THE JUMP — on a repeat, move start to just past the old position --------
@@ -191,7 +191,7 @@ ex('ex04_window_length', 4, () => {
 ex('ex05_window_jump', 4, () => {
   const last: Record<string, number> = { a: 3 }; // char -> last index seen
   const c = 'a';
-  const start = ____;
+  const start = last[c] + 1;
   return start;
 });
 
