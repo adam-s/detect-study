@@ -1,0 +1,2 @@
+camoufox>=0.4.11
+playwright==1.51.0          # MUST match Camoufox Firefox 135 (1.60 crashes on pageError)
