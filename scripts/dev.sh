@@ -43,21 +43,25 @@ wait_for() { local n="${1:-30}"; shift; for _ in $(seq 1 "$n"); do "$@" >/dev/nu
 # ── toolchain (prefer nvm node so pnpm/vite use a recent, rollup-happy node) ──
 [ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh" && nvm use 24 >/dev/null 2>&1
 need() { command -v "$1" >/dev/null 2>&1 || { bad "$1 not found on PATH"; MISSING=1; }; }
-MISSING=0; need uv; need docker; need pnpm; need curl; need python3
+MISSING=0; need uv; need pnpm; need curl; need python3
 [ "$MISSING" = 1 ] && { echo; echo "Install the missing tools and re-run."; exit 1; }
 
 printf "${B}detect-study preflight${X}  ${D}(%s)${X}\n" "$ROOT"
 
-# ── 1. Postgres ─────────────────────────────────────────────────────────────
-sec "1 · Postgres (docker)"
-pg_ready() { docker compose exec -T db pg_isready -U detect -d detect >/dev/null 2>&1; }
-if pg_ready; then
-  ok "Postgres up (5432)"
-elif [ "$CHECK_ONLY" = 1 ]; then
-  bad "Postgres down — run without --check to start it"
+# ── 1. Database (SQLite) ─────────────────────────────────────────────────────
+sec "1 · Database (SQLite)"
+DB_FILE="$ROOT/detect.db"                       # both backends point here (file:../detect.db)
+if [ "$CHECK_ONLY" = 1 ]; then
+  [ -f "$DB_FILE" ] && ok "SQLite db present ($DB_FILE)" || bad "SQLite db missing — run without --check to create + seed it"
 else
-  warn "starting Postgres…"; docker compose up -d db >/dev/null 2>&1
-  if wait_for 30 pg_ready; then ok "Postgres started"; else bad "Postgres failed to become ready (see: docker compose logs db)"; fi
+  fresh=0; [ -f "$DB_FILE" ] || fresh=1
+  if ( cd backend && uv run alembic upgrade head ) >/dev/null 2>&1; then ok "schema at head"; else bad "alembic upgrade failed (see: cd backend && uv run alembic upgrade head)"; fi
+  if [ "$fresh" = 1 ]; then
+    warn "fresh db — seeding…"
+    if ( cd backend && uv run python -m app.seed ) >/dev/null 2>&1; then ok "seeded 5 cars"; else bad "seed failed (see: cd backend && uv run python -m app.seed)"; fi
+  else
+    ok "SQLite db present ($DB_FILE)"
+  fi
 fi
 
 # ── 2. Backend (FastAPI / uvicorn) ──────────────────────────────────────────

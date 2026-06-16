@@ -3,6 +3,10 @@ packages:
   - "extension"
   - "backend-typescript"
 
+allowBuilds:
+  esbuild: set this to true or false
+  protobufjs: set this to true or false
+
 # esbuild/protobufjs ship prebuilt binaries; their postinstall scripts are safe here.
 # Approve them so `pnpm run` doesn't gate on ERR_PNPM_IGNORED_BUILDS (pnpm 11).
 onlyBuiltDependencies:
