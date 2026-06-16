@@ -1,7 +1,7 @@
 """NAPA / RepairPal estimate reference data — loaded once, served typed.
 
 The data is static reference material (not mutable app state), so it lives as JSON
-assets under app/data/napa/ rather than in Postgres:
+assets under app/data/napa/ rather than in the database:
   - priority_ros.json  — per-RO RepairPal estimates (labor + itemized parts, low/high)
   - parts_index.json   — NAPA part identity per part name (brand, title, pid, image file)
   - parts_images/*.jpg — the part photos (served by main.py at /parts/<file>)

@@ -7,6 +7,10 @@ __pycache__/
 .env
 backend/.env
 backend/app/uploads/
+# local SQLite database (created + seeded at runtime) — never commit
+detect.db
+detect.db-wal
+detect.db-shm
 .pytest_cache/
 # extension UI snapshots (screenshots) — never commit
 **/.snapshots/

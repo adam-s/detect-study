@@ -1,6 +1,5 @@
 import asyncio
 from datetime import date
-from sqlalchemy import text
 from .db import SessionLocal
 from .models import (Base, Inspection, InspectionItem,JobCategory, 
                      MaintenanceInterval, MaintenanceRecord, RepairOrder, Vehicle)
@@ -83,11 +82,12 @@ def seed_jetta(session, cats):
 
 async def main() -> None:
     async with SessionLocal() as session:
-        # schema belongs to Alembic now — we only manage DATA. TRUNCATE ... RESTART IDENTITY
-        # wipes every table AND resets the id sequences to 1, so reseeds are deterministic
-        # (ids stay 1..5); CASCADE means we don't have to order them by FK.
-        tables = ", ".join(t.name for t in Base.metadata.sorted_tables)
-        await session.execute(text(f"TRUNCATE {tables} RESTART IDENTITY CASCADE"))
+        # schema belongs to Alembic now — we only manage DATA. Wipe every table in
+        # reverse FK order (children before parents) so the deletes never trip a
+        # constraint. On SQLite an emptied table restarts its rowids at 1, so reseeds
+        # stay deterministic (ids stay 1..5) without a Postgres-style sequence reset.
+        for table in reversed(Base.metadata.sorted_tables):
+            await session.execute(table.delete())
         cats = seed_catalog(session)
         for seed in (seed_civic, seed_f150, seed_camry, seed_outback, seed_jetta):
             seed(session, cats)
