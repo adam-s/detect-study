@@ -3,8 +3,8 @@ import type { ScrapedRO } from '../shared/types';
 import { clipsFor, type ClipMeta } from '../shared/clips';
 import type { Car, ChatMsg } from './types';
 import {
-  activeTabId, cancelSession, createSession, fetchCars,
-  navigateTab, scrapeTab, streamTurn, uploadSound,
+  cancelSession, createSession, fetchCars, focusSiteTab,
+  navigateToRo, scrapeTab, streamTurn, uploadSound,
 } from './api';
 
 // Owns the current repair order: reads it from the page when the panel opens,
@@ -15,12 +15,12 @@ export function useRepairOrder() {
   const [error, setError] = useState<string | null>(null);
   const [cars, setCars] = useState<Car[]>([]);
 
-  // read the RO from the active tab on open
+  // read the RO from an existing site tab on open (never the arbitrary active tab)
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const tabId = await activeTabId();
-      if (!tabId) return setError('No active tab.');
+      const tabId = await focusSiteTab();
+      if (!tabId) return setError('Open the fake shop site (localhost:5173), then reopen this panel.');
       try {
         const scraped = await scrapeTab(tabId);
         if (!cancelled) scraped ? setRo(scraped) : setError('No repair order on this page.');
@@ -48,11 +48,10 @@ export function useRepairOrder() {
     return () => chrome.runtime.onMessage.removeListener(onMsg);
   }, [roId]);
 
-  // jump to a car from the dropdown: drive the page, then wait for it to render
+  // jump to a car from the dropdown: drive a site tab (reusing or opening one),
+  // then wait for it to render
   async function goTo(targetId: number) {
-    const tabId = await activeTabId();
-    if (!tabId) return;
-    await navigateTab(tabId, targetId);
+    const tabId = await navigateToRo(targetId);
     const started = Date.now();
     const poll = async () => {
       try {

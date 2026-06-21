@@ -57,11 +57,33 @@ export async function streamTurn(sessionId: number, answer: string | null, signa
 }
 
 // ── page bridge (the content script on the fake site) ───────────────────────
-export const activeTabId = async (): Promise<number | undefined> =>
-  (await chrome.tabs.query({ active: true, currentWindow: true }))[0]?.id;
+// We only ever touch a tab that's already on the fake shop site — never the
+// arbitrary active tab. Grabbing whatever is focused and navigating it would
+// clobber an unrelated page the user cares about (a video call, their email).
+const SITE_GLOB = `${SITE}/*`;
+
+// Bring an existing site tab to the front and return its id. Returns undefined
+// when no tab is on the site yet (so the caller can show guidance / open one).
+export const focusSiteTab = async (): Promise<number | undefined> => {
+  const [tab] = await chrome.tabs.query({ url: SITE_GLOB });
+  if (!tab?.id) return undefined;
+  await chrome.tabs.update(tab.id, { active: true });
+  if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true });
+  return tab.id;
+};
 
 export const scrapeTab = (tabId: number) =>
   chrome.tabs.sendMessage(tabId, { type: 'GET_RO' }) as Promise<ScrapedRO | null>;
 
-export const navigateTab = (tabId: number, roId: number) =>
-  chrome.tabs.update(tabId, { url: `${SITE}/?ro=${roId}` });
+// Drive a car onto the site: reuse the first site tab (focusing it) or open a
+// fresh one. Returns the id of the tab that ends up showing the car.
+export const navigateToRo = async (roId: number): Promise<number> => {
+  const url = `${SITE}/?ro=${roId}`;
+  const [tab] = await chrome.tabs.query({ url: SITE_GLOB });
+  if (tab?.id) {
+    await chrome.tabs.update(tab.id, { url, active: true });
+    if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true });
+    return tab.id;
+  }
+  return (await chrome.tabs.create({ url })).id!;
+};

@@ -25,7 +25,11 @@ app = modal.App("mech-qwen-serve")
     image=vllm_image,
     gpu="L40S",                 # 48GB fits 14B natively; ~$1.95/hr while running
     timeout=20 * 60,
-    scaledown_window=120,       # stay warm 2 min after the last request, then → $0
+    # DEMO: keep one container always warm so there's never a 3-4 min vLLM cold
+    # start mid-demo. This bills the GPU ~$1.95/hr continuously — set back to 0
+    # (delete this line) after the demo to let it scale to zero again.
+    min_containers=1,
+    scaledown_window=120,       # extra grace after the last request (moot while min_containers=1)
     max_containers=1,
     volumes={"/root/.cache/huggingface": hf_cache},
 )
